@@ -51,7 +51,7 @@ Splitting by article keeps every paragraph of an article in one split. The corpu
 Test split, every passage in each run's corpus searched exactly, same metric code for every row. Full val and test tables at k = 1, 5, 10 and 20 are in [`experiments/`](experiments).
 
 > [!WARNING]
-> The FiQA A100 run used 17,071 passages; the earlier FiQA runs used 17,110. Their results are **not strictly comparable**: corpus drift means an improvement over the earlier runs or baselines is not established. No baseline was evaluated on the A100 corpus.
+> The FiQA A100 runs used 17,071 passages; the earlier FiQA runs used 17,110. The three A100 pooling runs (mean, CLS, max) share the exact same 17,071-passage corpus and hard negatives and are directly comparable to each other, but they are **not strictly comparable** to the earlier 17,110-passage runs or baselines. No baseline was evaluated on the A100 corpus.
 
 **FiQA, original corpus** (648 questions, 17,110 passages)
 
@@ -68,9 +68,11 @@ Test split, every passage in each run's corpus searched exactly, same metric cod
 
 | Method | nDCG@10 | MRR@10 | Recall@1 | Recall@5 | Recall@10 | Recall@20 | Hit@20 |
 |---|---|---|---|---|---|---|---|
-| DPR, ModernBERT-base (A100) | 0.3704 | 0.4290 | 0.3318 | 0.3765 | 0.4543 | 0.5422 | 0.7315 |
+| DPR, ModernBERT-base, CLS pooling (A100) | 0.3849 | 0.4479 | 0.3549 | 0.3899 | 0.4718 | 0.5606 | 0.7346 |
+| DPR, ModernBERT-base, mean pooling (A100) | 0.3704 | 0.4290 | 0.3318 | 0.3765 | 0.4543 | 0.5422 | 0.7315 |
+| DPR, ModernBERT-base, max pooling (A100) | 0.3564 | 0.4175 | 0.3287 | 0.3494 | 0.4387 | 0.5360 | 0.7160 |
 
-The A100 run selected epoch 4 by validation nDCG@10 and stopped after epoch 7. Its [metrics and provenance](experiments/fiqa-modernbert-a100) include validation and test results.
+All three A100 FiQA runs used the same 15-epoch schedule with validation nDCG@10 selection and patience 3 on the same 17,071-passage corpus and BM25 hard negatives: CLS selected epoch 4 (stopped after epoch 7, [metrics and provenance](experiments/fiqa-modernbert-a100-cls)), mean selected epoch 4 (stopped after epoch 7, [metrics and provenance](experiments/fiqa-modernbert-a100)), and max selected epoch 9 (stopped after epoch 12, [metrics and provenance](experiments/fiqa-modernbert-a100-max)).
 
 **SQuAD** (10,570 questions, 20,958 passages)
 
@@ -85,11 +87,12 @@ The A100 run selected epoch 4 by validation nDCG@10 and stopped after epoch 7. I
 > Recall@k here is the repo's `calculateRecall`: hits in the top k divided by min(k, number of gold passages), not by the number of gold passages. Hit@k is the share of questions with at least one gold passage in the top k. Every SQuAD question has one gold passage, so the two coincide there.
 
 ## Weights and logs
-The two ModernBERT models are on the Hugging Face Hub. Each repository holds the shared encoder (`query_encoder.pt`), `meta.json`, `run.json`, the tokenizer and a model card with the recipe and test scores.
+The ModernBERT models are on the Hugging Face Hub. Each checkpoint directory holds the shared encoder (`query_encoder.pt`), `meta.json`, `run.json`, and the tokenizer, alongside a model card with the recipe and scores.
 
 | Model | Repository |
 |---|---|
-| FiQA, ModernBERT-base | [hananinas/02456-dpr-fiqa-modernbert](https://huggingface.co/hananinas/02456-dpr-fiqa-modernbert) |
+| FiQA, ModernBERT-base (original corpus, mean) | [hananinas/02456-dpr-fiqa-modernbert](https://huggingface.co/hananinas/02456-dpr-fiqa-modernbert) |
+| FiQA, ModernBERT-base (A100 corpus: root `mean`, `cls/`, `max/`) | [hananinas/02456-dpr-fiqa-modernbert-a100](https://huggingface.co/hananinas/02456-dpr-fiqa-modernbert-a100) |
 | SQuAD, ModernBERT-base | [hananinas/02456-dpr-squad-modernbert](https://huggingface.co/hananinas/02456-dpr-squad-modernbert) |
 
 The logs and metrics of every run are committed under [`experiments/`](experiments):
@@ -99,7 +102,9 @@ experiments/
 ├── fiqa-bert/                 first run: BERT-base, in-batch negatives
 ├── fiqa-temperature-check/    one epoch on 1,024 questions at tau 1.0, 0.05 and 0.02
 ├── fiqa-modernbert/           second run: ModernBERT-base, the FiQA model on the Hub
-├── fiqa-modernbert-a100/      later FiQA A100 run, different corpus
+├── fiqa-modernbert-a100/      later FiQA A100 mean-pooling run, 17,071-passage corpus
+├── fiqa-modernbert-a100-cls/  FiQA A100 CLS-pooling run on the same 17,071-passage corpus
+├── fiqa-modernbert-a100-max/  FiQA A100 max-pooling run on the same 17,071-passage corpus
 ├── squad-modernbert/          the same recipe on SQuAD, the SQuAD model on the Hub
 └── squad-modernbert-a100/     later SQuAD A100 run
 ```
