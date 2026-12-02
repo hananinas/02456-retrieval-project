@@ -1,0 +1,24 @@
+{
+  "experiment": "FiQA hard-negative ablation (n_hard=0)",
+  "dataset": "fiqa",
+  "pooling": "mean",
+  "seed": 0,
+  "n_hard": 0,
+  "campaign": "dpr-fiqa-nohard-ablation-20261201",
+  "config": "train_dpr_modernbert",
+  "selected_epoch": 5,
+  "wall_clock_seconds": 497.07,
+  "test": {
+    "r@1": 0.3611,
+    "r@5": 0.3964,
+    "r@10": 0.4707,
+    "r@20": 0.5588,
+    "mrr@10": 0.4595,
+    "ndcg@10": 0.3923
+  },
+  "comparison": {
+    "n_hard=1 seed0 test nDCG@10": 0.3704,
+    "n_hard=1 three-seed mean test nDCG@10": "0.3741 +/- 0.0033",
+    "note": "In-batch negatives alone score HIGHER than adding one BM25-mined hard negative, consistent with mined negatives being unlabelled relevant (false negative) FiQA passages."
+  }
+}
