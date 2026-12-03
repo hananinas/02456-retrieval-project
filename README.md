@@ -13,11 +13,7 @@ The project brief asks for TF-IDF and BM25 from scratch, the key parts of a Tran
 - The DPR loss, BM25 hard-negative mining, a gradient-cached trainer with early stopping, and a FAISS vector index for dense search (`src/retrievers/vector_index.py`), an exact flat inner-product index by default with an optional HNSW approximate index.
 - Recall, precision, MRR and nDCG at k (`src/evaluation/metrics.py`).
 
-Three DPR models were trained and scored on the test split against TF-IDF and BM25 with the same metric code:
-
-1. FiQA, BERT-base, two towers, in-batch negatives only, batch 16, $\tau = 1$. It ended below both lexical baselines.
-2. FiQA, ModernBERT-base, one shared tower, mean pooling, one BM25 hard negative per question, 128 questions per step, $\tau = 0.02$, 512-token passages. It beats both BM25 settings on every reported metric.
-3. SQuAD, the same recipe as 2. It beats BM25 at recall@10 and recall@20, and stays behind it at nDCG@10, MRR@10, recall@1 and recall@5.
+A ModernBERT-base DPR model was trained on FiQA and SQuAD with CLS, mean and max pooling on A100 GPUs, and scored on the test split against TF-IDF and BM25 with the same metric code. On FiQA, CLS pooling is best and every pooling mode beats both BM25 settings on every reported metric. On SQuAD, mean pooling is best; the DPR models beat BM25 at recall@10 and recall@20 and stay behind it at nDCG@10, MRR@10, recall@1 and recall@5.
 
 ## Data
 Both datasets come from the Hugging Face Hub and are downloaded by the code on first use (`src/data_utils/download_retrieval_datasets.py`). Nothing needs to be placed by hand.
@@ -31,7 +27,7 @@ Both datasets come from the Hugging Face Hub and are downloaded by the code on f
 | validation | 500 |
 | test | 648 |
 
-The search corpus is the union of the gold answers of all three splits: 17,110 passages in the original runs, every one of them the right answer to some question. The later A100 run built 17,071 passages from the dataset available at that time.
+The search corpus is the union of the gold answers of all three splits: 17,071 passages, every one of them the right answer to some question.
 
 > [!NOTE]
 > The [BEIR](https://github.com/beir-cellar/beir) version of FiQA searches 57,638 passages. These smaller-corpus numbers are not comparable to published BEIR FiQA results.
@@ -50,38 +46,31 @@ Splitting by article keeps every paragraph of an article in one split. The corpu
 ## Results
 Test split, every passage in each run's corpus searched exactly, same metric code for every row. Full val and test tables at k = 1, 5, 10 and 20 are in [`experiments/`](experiments).
 
-> [!WARNING]
-> The FiQA A100 runs used 17,071 passages; the earlier FiQA runs used 17,110. The three A100 pooling runs (mean, CLS, max) share the exact same 17,071-passage corpus and hard negatives and are directly comparable to each other, but they are **not strictly comparable** to the earlier 17,110-passage runs or baselines. No baseline was evaluated on the A100 corpus.
-
-**FiQA, original corpus** (648 questions, 17,110 passages)
+**FiQA** (648 questions, 17,071 passages)
 
 | Method | nDCG@10 | MRR@10 | Recall@1 | Recall@5 | Recall@10 | Recall@20 | Hit@20 |
 |---|---|---|---|---|---|---|---|
-| DPR, ModernBERT-base (second run) | 0.3658 | 0.4215 | 0.3148 | 0.3745 | 0.4576 | 0.5533 | 0.7377 |
-| DPR, BERT-base (first run) | 0.0608 | 0.0802 | 0.0540 | 0.0584 | 0.0803 | 0.1152 | 0.2238 |
-| BM25, k1 1.5, b 0.75 | 0.2803 | 0.3481 | 0.2685 | 0.2855 | 0.3437 | 0.4186 | 0.6188 |
-| BM25, k1 0.9, b 0.4 | 0.2576 | 0.3184 | 0.2423 | 0.2569 | 0.3187 | 0.3920 | 0.5880 |
-| TF-IDF | 0.1222 | 0.1579 | 0.1003 | 0.1164 | 0.1639 | 0.2399 | 0.4151 |
+| DPR, ModernBERT-base, CLS pooling | 0.3849 | 0.4479 | 0.3549 | 0.3899 | 0.4718 | 0.5606 | 0.7346 |
+| DPR, ModernBERT-base, mean pooling | 0.3704 | 0.4290 | 0.3318 | 0.3765 | 0.4543 | 0.5422 | 0.7315 |
+| DPR, ModernBERT-base, max pooling | 0.3564 | 0.4175 | 0.3287 | 0.3494 | 0.4387 | 0.5360 | 0.7160 |
+| BM25, k1 1.5, b 0.75 | 0.2802 | 0.3480 | 0.2685 | 0.2847 | 0.3437 | 0.4184 | 0.6188 |
+| BM25, k1 0.9, b 0.75 | 0.2790 | 0.3465 | 0.2623 | 0.2806 | 0.3431 | 0.4145 | 0.6142 |
+| TF-IDF | 0.1226 | 0.1587 | 0.1019 | 0.1180 | 0.1639 | 0.2399 | 0.4151 |
 
-
-**FiQA, A100 corpus** (648 questions, 17,071 passages)
-
-| Method | nDCG@10 | MRR@10 | Recall@1 | Recall@5 | Recall@10 | Recall@20 | Hit@20 |
-|---|---|---|---|---|---|---|---|
-| DPR, ModernBERT-base, CLS pooling (A100) | 0.3849 | 0.4479 | 0.3549 | 0.3899 | 0.4718 | 0.5606 | 0.7346 |
-| DPR, ModernBERT-base, mean pooling (A100) | 0.3704 | 0.4290 | 0.3318 | 0.3765 | 0.4543 | 0.5422 | 0.7315 |
-| DPR, ModernBERT-base, max pooling (A100) | 0.3564 | 0.4175 | 0.3287 | 0.3494 | 0.4387 | 0.5360 | 0.7160 |
-
-All three A100 FiQA runs used the same 15-epoch schedule with validation nDCG@10 selection and patience 3 on the same 17,071-passage corpus and BM25 hard negatives: CLS selected epoch 4 (stopped after epoch 7, [metrics and provenance](experiments/fiqa-modernbert-a100-cls)), mean selected epoch 4 (stopped after epoch 7, [metrics and provenance](experiments/fiqa-modernbert-a100)), and max selected epoch 9 (stopped after epoch 12, [metrics and provenance](experiments/fiqa-modernbert-a100-max)).
+All three FiQA DPR runs used the same 15-epoch schedule with validation nDCG@10 selection and patience 3 on the same 17,071-passage corpus and BM25 hard negatives: CLS selected epoch 4 (stopped after epoch 7, [metrics and provenance](experiments/fiqa-modernbert-a100-cls)), mean selected epoch 4 (stopped after epoch 7, [metrics and provenance](experiments/fiqa-modernbert-a100)), and max selected epoch 9 (stopped after epoch 12, [metrics and provenance](experiments/fiqa-modernbert-a100-max)).
 
 **SQuAD** (10,570 questions, 20,958 passages)
 
 | Method | nDCG@10 | MRR@10 | Recall@1 | Recall@5 | Recall@10 | Recall@20 | Hit@20 |
 |---|---|---|---|---|---|---|---|
-| DPR, ModernBERT-base | 0.7739 | 0.7306 | 0.6340 | 0.8588 | 0.9079 | 0.9420 | 0.9420 |
-| BM25, k1 0.9, b 0.4 | 0.8002 | 0.7684 | 0.6974 | 0.8606 | 0.8987 | 0.9265 | 0.9265 |
-| BM25, k1 1.5, b 0.75 | 0.7935 | 0.7602 | 0.6851 | 0.8571 | 0.8966 | 0.9256 | 0.9256 |
-| TF-IDF | 0.4208 | 0.3667 | 0.2750 | 0.4903 | 0.5950 | 0.7048 | 0.7048 |
+| DPR, ModernBERT-base, mean pooling | 0.7834 | 0.7416 | 0.6493 | 0.8640 | 0.9133 | 0.9455 | 0.9455 |
+| DPR, ModernBERT-base, CLS pooling | 0.7783 | 0.7358 | 0.6426 | 0.8600 | 0.9100 | 0.9425 | 0.9425 |
+| DPR, ModernBERT-base, max pooling | 0.7418 | 0.6952 | 0.5941 | 0.8289 | 0.8866 | 0.9266 | 0.9266 |
+| BM25, k1 0.9, b 0.75 | 0.8065 | 0.7754 | 0.7056 | 0.8672 | 0.9026 | 0.9285 | 0.9285 |
+| BM25, k1 1.5, b 0.75 | 0.7936 | 0.7603 | 0.6851 | 0.8572 | 0.8966 | 0.9256 | 0.9256 |
+| TF-IDF | 0.4207 | 0.3666 | 0.2748 | 0.4904 | 0.5949 | 0.7048 | 0.7048 |
+
+The pooling order is stable across seeds; see the [multi-seed pooling table](experiments/pooling-multiseed-20261201) for mean and standard deviation over three seeds.
 
 > [!IMPORTANT]
 > Recall@k here is the repo's `calculateRecall`: hits in the top k divided by min(k, number of gold passages), not by the number of gold passages. Hit@k is the share of questions with at least one gold passage in the top k. Every SQuAD question has one gold passage, so the two coincide there.
