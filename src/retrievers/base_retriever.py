@@ -10,43 +10,33 @@ class Retriever(ABC):
             self.index = self.__LoadIndex(index_path)
         else:
             self.index = self.__BuildIndex(documents)
-    
+
     def __BuildIndex(self, documents: list[dict]):
-        """
-        The dataset for which an index containing embeddings should be built.
-        """
+        """Build the index from the documents."""
         index = DocumentDataset(documents)
         return index
-    
+
     def __LoadIndex(self, index_path: str):
-        """
-        The path to the pre-computed index.
-        """
+        """Load the index from a pickle file."""
         file = open(index_path, 'rb')
         index = pickle.load(file)
         file.close()
         return index
-    
+
     def SaveIndex(self, index_path: str):
-        """
-        The path to save the pre-computed index.
-        """
+        """Save the index to a pickle file."""
         if not os.path.exists(os.path.dirname(index_path)):
             os.makedirs(os.path.dirname(index_path))
         file = open(index_path, 'wb')
         pickle.dump(self.index, file)
         file.close()
 
-        
     @abstractmethod
     def CalculateScores(self, query: str):
         raise NotImplementedError("Must overwrite")
-    
+
     def Lookup(self, queries: list[str], k: int) -> list:
-        """
-        The input text(s) to which relevant passages should be found.
-        The number of relevant passages to retrieve for each input query.
-        """
+        """Return the top-k documents for each query."""
         documents = self.index.GetDocuments()
         k = min(k, len(documents))
         results = []
