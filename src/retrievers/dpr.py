@@ -1,9 +1,11 @@
 import contextlib
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 
 from src.retrievers.base_retriever import Retriever
+from src.retrievers.vector_index import VectorIndex
 from src.training.build import load_towers
 
 
@@ -29,7 +31,7 @@ def encode_texts(encoder, tokenizer, texts, max_len, batch_size, device):
 
 class DPR(Retriever):
     def __init__(self, documents, query_encoder, document_encoder, tokenizer,
-                 query_max_len=64, passage_max_len=256, batch_size=128, device="cpu"):
+                 query_max_len=64, passage_max_len=256, batch_size=128, device="cpu", index_type="flat"):
         super().__init__(documents)
         self.query_encoder = query_encoder.to(device).eval()
         self.document_encoder = document_encoder.to(device).eval()
@@ -41,14 +43,23 @@ class DPR(Retriever):
         texts = [document.GetText() for document in self.index.GetDocuments()]
         self.document_embeddings = encode_texts(self.document_encoder, tokenizer, texts,
                                                 passage_max_len, batch_size, device)
+        # `self.index` is the base Retriever's document store; the FAISS index lives beside it.
+        self.vector_index = VectorIndex(self.document_embeddings.shape[1], index_type=index_type)
+        self.vector_index.add(self.document_embeddings.cpu().numpy().astype("float32"))
 
     @classmethod
-    def from_checkpoint(cls, documents, checkpoint_dir, batch_size=128, device="cpu"):
+    def from_checkpoint(cls, documents, checkpoint_dir, batch_size=128, device="cpu", index_type="flat"):
         query_encoder, document_encoder, meta, tokenizer = load_towers(checkpoint_dir, device)
         return cls(documents, query_encoder, document_encoder, tokenizer,
-                   meta["query_max_len"], meta["passage_max_len"], batch_size, device)
+                   meta["query_max_len"], meta["passage_max_len"], batch_size, device, index_type)
 
     def CalculateScores(self, queries: list[str]):
         query_embeddings = encode_texts(self.query_encoder, self.tokenizer, queries,
                                         self.query_max_len, self.batch_size, self.device)
-        return (query_embeddings @ self.document_embeddings.T).cpu().numpy()
+        n_docs = self.vector_index.ntotal
+        scores, indices = self.vector_index.search(query_embeddings.cpu().numpy().astype("float32"), k=n_docs)
+        # Scatter the ranked hits back into document order; documents the index did not return score 0.
+        full_scores = np.zeros((len(queries), n_docs), dtype=np.float32)
+        found = indices >= 0
+        full_scores[np.nonzero(found)[0], indices[found]] = scores[found]
+        return full_scores

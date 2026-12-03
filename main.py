@@ -40,6 +40,7 @@ def main(cfg):
             cfg.retriever.checkpoint_dir,
             batch_size=cfg.retriever.batch_size,
             device=cfg.device,
+            index_type=cfg.retriever.index_type,
         )
     else:
         raise ValueError(f'Unsupported retriever: {cfg.retriever.method}')
