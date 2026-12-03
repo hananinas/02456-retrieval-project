@@ -10,7 +10,7 @@ The project brief asks for TF-IDF and BM25 from scratch, the key parts of a Tran
 
 - TF-IDF and BM25 retrievers (`src/retrievers/tf_idf.py`, `src/retrievers/bm25.py`).
 - A Transformer encoder written from scratch (`src/retrievers/models/encoder.py`) and a wrapper around pretrained Hugging Face encoders (`src/retrievers/models/hf_encoder.py`), both with CLS, mean or max pooling.
-- The DPR loss, BM25 hard-negative mining, a gradient-cached trainer with early stopping, and a DPR retriever that does exact cosine search over the encoded corpus.
+- The DPR loss, BM25 hard-negative mining, a gradient-cached trainer with early stopping, and a FAISS vector index for dense search (`src/retrievers/vector_index.py`), an exact flat inner-product index by default with an optional HNSW approximate index.
 - Recall, precision, MRR and nDCG at k (`src/evaluation/metrics.py`).
 
 Three DPR models were trained and scored on the test split against TF-IDF and BM25 with the same metric code:
