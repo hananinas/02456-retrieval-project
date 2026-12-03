@@ -112,11 +112,12 @@ def draw_panel(ax, matrix: np.ndarray, labels: list[str], title: str) -> None:
     rows, cols = np.nonzero(matrix >= MIN_WEIGHT)
     order = np.argsort(matrix[rows, cols])
     rows, cols = rows[order], cols[order]
-    segments = [[(0.0, ys[i]), (1.0, ys[j])] for i, j in zip(rows, cols)]
+    segments = [[(0.0, ys[j]), (1.0, ys[i])] for i, j in zip(rows, cols)]
     ax.add_collection(LineCollection(segments, linewidths=matrix[rows, cols] * SCALE,
                                      colors=colours[cols], alpha=0.7))
-    for x, align, offset in ((0.0, "right", -0.04), (1.0, "left", 0.04)):
+    for x, align, offset, heading in ((0.0, "right", -0.04, "Tokens it looks at"), (1.0, "left", 0.04, "Token being encoded")):
         ax.scatter([x] * count, ys, c=colours, s=16, zorder=3)
+        ax.text(x, 1.0, heading, ha="center", va="bottom", fontsize=10, fontweight="bold")
         for y, label in zip(ys, labels):
             ax.text(x + offset, y, label, ha=align, va="center", fontsize=9)
     ax.set_xlim(-0.6, 1.6)
