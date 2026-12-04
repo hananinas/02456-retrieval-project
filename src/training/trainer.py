@@ -16,8 +16,6 @@ from tqdm import tqdm
 from transformers import get_linear_schedule_with_warmup
 
 from src.evaluation.metrics import Evaluate
-from src.retrievers.dpr import DPR
-from src.retrievers.utils import retrieveQueryAndGetRelevancies
 from src.training.loss import DPRLoss
 
 
@@ -287,6 +285,9 @@ class Trainer:
 
     def evaluate(self, queries, documents, k: tuple = (1, 5, 10, 20), batch_size: int = 128) -> dict:
         """Score the queries with the DPR retriever and Evaluate at each k."""
+        from src.retrievers.dpr import DPR
+        from src.retrievers.utils import retrieveQueryAndGetRelevancies
+
         if self.tokenizer is None:
             raise RuntimeError("tokenizer not set; call set_tokenizer before evaluate")
 
