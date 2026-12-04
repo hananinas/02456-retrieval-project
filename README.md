@@ -65,9 +65,8 @@ Test split, every passage in each run's corpus searched exactly, same metric cod
 ## Weights and logs
 | Model | Repository |
 |---|---|
-| FiQA, ModernBERT-base | [hananinas/02456-dpr-fiqa-modernbert](https://huggingface.co/hananinas/02456-dpr-fiqa-modernbert) |
 | FiQA, ModernBERT-base (A100) | [hananinas/02456-dpr-fiqa-modernbert-a100](https://huggingface.co/hananinas/02456-dpr-fiqa-modernbert-a100) |
-| SQuAD, ModernBERT-base | [hananinas/02456-dpr-squad-modernbert](https://huggingface.co/hananinas/02456-dpr-squad-modernbert) |
+| SQuAD, ModernBERT-base (A100) | [hananinas/02456-dpr-squad-modernbert-a100](https://huggingface.co/hananinas/02456-dpr-squad-modernbert-a100) |
 
 Metrics and results for every run are committed under [`experiments/`](experiments).
 
