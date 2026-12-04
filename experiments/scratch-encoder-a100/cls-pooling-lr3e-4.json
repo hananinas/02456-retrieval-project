@@ -1,0 +1,4173 @@
+{
+  "job": "lr3e-4",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "returncode": 0,
+  "seconds": 414.1,
+  "run": {
+    "config": {
+      "dataset": {
+        "name": "fiqa"
+      },
+      "device": "cuda",
+      "base_path": "/orig",
+      "tokenizer_name": "bert-base-uncased",
+      "train": {
+        "unit": "questions",
+        "epochs": 60,
+        "batch_size": 128,
+        "n_hard": 1,
+        "hard_pool": 10,
+        "hard_negatives_file": "/orig/hard_negatives.json",
+        "chunk_tokens": 16384,
+        "chunk_rows": 128,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.03,
+        "temperature": 0.05,
+        "normalize": true,
+        "grad_clip": 1.0,
+        "bf16": true,
+        "seed": 0,
+        "log_every": 10,
+        "query_max_len": 64,
+        "passage_max_len": 256,
+        "select": "10.ndcg",
+        "patience": 15
+      },
+      "eval": {
+        "k": [
+          1,
+          5,
+          10,
+          20
+        ],
+        "batch_size": 128
+      },
+      "overfit": 0,
+      "limit_pairs": 0,
+      "output_dir": "/tmp/out/lr3e-4",
+      "model": {
+        "tower": "scratch",
+        "pooling_type": "cls",
+        "emb_dim": 128,
+        "n_heads": 4,
+        "n_layers": 6,
+        "feed_forward_dim": 768,
+        "dropout": 0.1
+      }
+    },
+    "n_pairs": 5500,
+    "unit": "questions",
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 5.641604567683021,
+        "losses_tail": 5.6073277592659,
+        "seconds": 16.01543951034546,
+        "val_seconds": 11.157931327819824,
+        "val": {
+          "1": {
+            "recall": 0.004,
+            "precision": 0.004,
+            "mrr": 0.004,
+            "ndcg": 0.004
+          },
+          "5": {
+            "recall": 0.0014,
+            "precision": 0.0008,
+            "mrr": 0.004,
+            "ndcg": 0.001904614796078149
+          },
+          "10": {
+            "recall": 0.0017,
+            "precision": 0.0006000000000000001,
+            "mrr": 0.004333333333333333,
+            "ndcg": 0.0019445902771486282
+          },
+          "20": {
+            "recall": 0.0019222222222222223,
+            "precision": 0.0004,
+            "mrr": 0.004499999999999999,
+            "ndcg": 0.0020716268281088805
+          }
+        },
+        "selected": 0.0019445902771486282,
+        "best": true
+      },
+      {
+        "epoch": 2,
+        "train_loss": 5.537324373112169,
+        "losses_tail": 5.508791625499725,
+        "seconds": 15.246491193771362,
+        "val_seconds": 10.057284355163574,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0014,
+            "precision": 0.0008,
+            "mrr": 0.0013333333333333333,
+            "ndcg": 0.0009523073980390745
+          },
+          "10": {
+            "recall": 0.0012,
+            "precision": 0.0004,
+            "mrr": 0.0013333333333333333,
+            "ndcg": 0.0008332389590635385
+          },
+          "20": {
+            "recall": 0.0012,
+            "precision": 0.0002,
+            "mrr": 0.0013333333333333333,
+            "ndcg": 0.0008332389590635385
+          }
+        },
+        "selected": 0.0008332389590635385
+      },
+      {
+        "epoch": 3,
+        "train_loss": 5.487598530081815,
+        "losses_tail": 5.481212139129639,
+        "seconds": 15.505157470703125,
+        "val_seconds": 9.758095979690552,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "20": {
+            "recall": 0.0008888888888888888,
+            "precision": 0.0002,
+            "mrr": 0.00022291021671826624,
+            "ndcg": 0.0003338466160602902
+          }
+        },
+        "selected": 0.0
+      },
+      {
+        "epoch": 4,
+        "train_loss": 5.480159792789193,
+        "losses_tail": 5.475268542766571,
+        "seconds": 15.136196374893188,
+        "val_seconds": 9.973464012145996,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "20": {
+            "recall": 0.0008888888888888888,
+            "precision": 0.0002,
+            "mrr": 0.0002583333333333333,
+            "ndcg": 0.00034714136415927834
+          }
+        },
+        "selected": 0.0
+      },
+      {
+        "epoch": 5,
+        "train_loss": 5.472686279651731,
+        "losses_tail": 5.45662385225296,
+        "seconds": 15.42720651626587,
+        "val_seconds": 9.992024898529053,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.001,
+            "precision": 0.0004,
+            "mrr": 0.0005,
+            "ndcg": 0.0005281362451451817
+          },
+          "10": {
+            "recall": 0.001,
+            "precision": 0.0002,
+            "mrr": 0.0005,
+            "ndcg": 0.0005281362451451817
+          },
+          "20": {
+            "recall": 0.0020888888888888884,
+            "precision": 0.0004,
+            "mrr": 0.0009244652406417112,
+            "ndcg": 0.0010103650712846414
+          }
+        },
+        "selected": 0.0005281362451451817
+      },
+      {
+        "epoch": 6,
+        "train_loss": 5.462601251380388,
+        "losses_tail": 5.457644283771515,
+        "seconds": 15.41691255569458,
+        "val_seconds": 9.745337009429932,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0004,
+            "precision": 0.0004,
+            "mrr": 0.0004,
+            "ndcg": 0.00026241015502468355
+          },
+          "10": {
+            "recall": 0.0012222222222222224,
+            "precision": 0.0004,
+            "mrr": 0.00065,
+            "ndcg": 0.0005687088684724992
+          },
+          "20": {
+            "recall": 0.0032222222222222222,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.0007928571428571429,
+            "ndcg": 0.0010806249180921304
+          }
+        },
+        "selected": 0.0005687088684724992
+      },
+      {
+        "epoch": 7,
+        "train_loss": 5.458143810893214,
+        "losses_tail": 5.4569050669670105,
+        "seconds": 15.23184871673584,
+        "val_seconds": 9.923465967178345,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0022222222222222222,
+            "precision": 0.0004,
+            "mrr": 0.00045,
+            "ndcg": 0.0007264268832059248
+          },
+          "20": {
+            "recall": 0.0027222222222222222,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.0006318181818181818,
+            "ndcg": 0.0009442144053423892
+          }
+        },
+        "selected": 0.0007264268832059248
+      },
+      {
+        "epoch": 8,
+        "train_loss": 5.46156918725302,
+        "losses_tail": 5.456780672073364,
+        "seconds": 15.10919976234436,
+        "val_seconds": 9.917849063873291,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0004,
+            "precision": 0.0004,
+            "mrr": 0.0006666666666666666,
+            "ndcg": 0.0003391602052736161
+          },
+          "10": {
+            "recall": 0.0002222222222222222,
+            "precision": 0.0002,
+            "mrr": 0.0006666666666666666,
+            "ndcg": 0.00023504554941448537
+          },
+          "20": {
+            "recall": 0.0007222222222222222,
+            "precision": 0.0002,
+            "mrr": 0.0008095238095238096,
+            "ndcg": 0.0004348873624567561
+          }
+        },
+        "selected": 0.00023504554941448537
+      },
+      {
+        "epoch": 9,
+        "train_loss": 5.458308319712794,
+        "losses_tail": 5.449649214744568,
+        "seconds": 15.249012470245361,
+        "val_seconds": 9.812021255493164,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0008888888888888888,
+            "precision": 0.0004,
+            "mrr": 0.0004857142857142857,
+            "ndcg": 0.00042800097980788575
+          },
+          "20": {
+            "recall": 0.001388888888888889,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.0005909774436090225,
+            "ndcg": 0.0006086518566486656
+          }
+        },
+        "selected": 0.00042800097980788575
+      },
+      {
+        "epoch": 10,
+        "train_loss": 5.451030498327211,
+        "losses_tail": 5.457329750061035,
+        "seconds": 15.482393980026245,
+        "val_seconds": 10.006680250167847,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0005,
+            "precision": 0.0002,
+            "mrr": 0.0002857142857142857,
+            "ndcg": 0.00026025336666140106
+          },
+          "20": {
+            "recall": 0.0011666666666666665,
+            "precision": 0.0002,
+            "mrr": 0.00039097744360902254,
+            "ndcg": 0.00047741511286346816
+          }
+        },
+        "selected": 0.00026025336666140106
+      },
+      {
+        "epoch": 11,
+        "train_loss": 5.453610531119413,
+        "losses_tail": 5.447974324226379,
+        "seconds": 15.18794322013855,
+        "val_seconds": 9.980900764465332,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "20": {
+            "recall": 0.001388888888888889,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.00040781440781440784,
+            "ndcg": 0.0005559612235912033
+          }
+        },
+        "selected": 0.0
+      },
+      {
+        "epoch": 12,
+        "train_loss": 5.451355590376743,
+        "losses_tail": 5.446769416332245,
+        "seconds": 15.162032842636108,
+        "val_seconds": 9.748802185058594,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0005,
+            "precision": 0.0004,
+            "mrr": 0.0005,
+            "ndcg": 0.0003362550725422349
+          },
+          "10": {
+            "recall": 0.0007222222222222222,
+            "precision": 0.0004,
+            "mrr": 0.0007857142857142857,
+            "ndcg": 0.0004929521054852252
+          },
+          "20": {
+            "recall": 0.001388888888888889,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.0009285714285714286,
+            "ndcg": 0.0007331834170813278
+          }
+        },
+        "selected": 0.0004929521054852252
+      },
+      {
+        "epoch": 13,
+        "train_loss": 5.451774541721788,
+        "losses_tail": 5.453410744667053,
+        "seconds": 15.370099782943726,
+        "val_seconds": 9.736583709716797,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0005,
+            "precision": 0.0002,
+            "mrr": 0.0003333333333333333,
+            "ndcg": 0.0002781123590215512
+          },
+          "20": {
+            "recall": 0.0007222222222222222,
+            "precision": 0.0002,
+            "mrr": 0.0005151515151515151,
+            "ndcg": 0.0004092409548532807
+          }
+        },
+        "selected": 0.0002781123590215512
+      },
+      {
+        "epoch": 14,
+        "train_loss": 5.448824438937875,
+        "losses_tail": 5.444145977497101,
+        "seconds": 15.209778070449829,
+        "val_seconds": 9.992391586303711,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "20": {
+            "recall": 0.0015,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.000458008658008658,
+            "ndcg": 0.0006119010374561239
+          }
+        },
+        "selected": 0.0
+      },
+      {
+        "epoch": 15,
+        "train_loss": 5.445914822955464,
+        "losses_tail": 5.438179910182953,
+        "seconds": 15.073375225067139,
+        "val_seconds": 9.66968035697937,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0004,
+            "precision": 0.0004,
+            "mrr": 0.0005,
+            "ndcg": 0.0002921366996854129
+          },
+          "10": {
+            "recall": 0.0007222222222222222,
+            "precision": 0.0004,
+            "mrr": 0.0007,
+            "ndcg": 0.00042814749912247087
+          },
+          "20": {
+            "recall": 0.0010555555555555557,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.0008333333333333333,
+            "ndcg": 0.0005794487058718775
+          }
+        },
+        "selected": 0.00042814749912247087
+      },
+      {
+        "epoch": 16,
+        "train_loss": 5.447459852972696,
+        "losses_tail": 5.439873397350311,
+        "seconds": 15.170790910720825,
+        "val_seconds": 9.867697954177856,
+        "val": {
+          "1": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "recall": 0.0005,
+            "precision": 0.0004,
+            "mrr": 0.0005,
+            "ndcg": 0.0003362550725422349
+          },
+          "10": {
+            "recall": 0.0005,
+            "precision": 0.0002,
+            "mrr": 0.0005,
+            "ndcg": 0.0003362550725422349
+          },
+          "20": {
+            "recall": 0.001388888888888889,
+            "precision": 0.00030000000000000003,
+            "mrr": 0.0007163742690058479,
+            "ndcg": 0.0006659687009297848
+          }
+        },
+        "selected": 0.0003362550725422349
+      }
+    ],
+    "selected_epoch": 1,
+    "finished": true,
+    "wall_clock_seconds": 408.58579444885254,
+    "device": "cuda",
+    "git_commit": null,
+    "created_at": "2026-12-04T16:20:56.192559+00:00"
+  },
+  "meta": {
+    "tower": "scratch",
+    "model": {
+      "tower": "scratch",
+      "pooling_type": "cls",
+      "emb_dim": 128,
+      "n_heads": 4,
+      "n_layers": 6,
+      "feed_forward_dim": 768,
+      "dropout": 0.1
+    },
+    "model_name": "bert-base-uncased",
+    "pooling_type": "cls",
+    "embedding_dim": 128,
+    "query_max_len": 64,
+    "passage_max_len": 256,
+    "epochs": 60,
+    "epoch": 1,
+    "final_train_loss": 5.641604567683021,
+    "val": {
+      "1": {
+        "recall": 0.004,
+        "precision": 0.004,
+        "mrr": 0.004,
+        "ndcg": 0.004
+      },
+      "5": {
+        "recall": 0.0014,
+        "precision": 0.0008,
+        "mrr": 0.004,
+        "ndcg": 0.001904614796078149
+      },
+      "10": {
+        "recall": 0.0017,
+        "precision": 0.0006000000000000001,
+        "mrr": 0.004333333333333333,
+        "ndcg": 0.0019445902771486282
+      },
+      "20": {
+        "recall": 0.0019222222222222223,
+        "precision": 0.0004,
+        "mrr": 0.004499999999999999,
+        "ndcg": 0.0020716268281088805
+      }
+    },
+    "git_commit": null,
+    "shared_tower": false,
+    "created_at": "2026-12-04T16:14:38.972372+00:00"
+  },
+  "eval": {
+    "n_passages": 17071,
+    "val": {
+      "n_queries": 500,
+      "scores": {
+        "1": {
+          "recall": 0.004,
+          "precision": 0.004,
+          "mrr": 0.004,
+          "ndcg": 0.004
+        },
+        "5": {
+          "recall": 0.0014,
+          "precision": 0.0008,
+          "mrr": 0.004,
+          "ndcg": 0.001904614796078149
+        },
+        "10": {
+          "recall": 0.0017,
+          "precision": 0.0006000000000000001,
+          "mrr": 0.004333333333333333,
+          "ndcg": 0.0019445902771486282
+        },
+        "20": {
+          "recall": 0.0019222222222222223,
+          "precision": 0.0004,
+          "mrr": 0.004499999999999999,
+          "ndcg": 0.0020716268281088805
+        }
+      },
+      "per_query": {
+        "q5500": {
+          "first_gold": null
+        },
+        "q5501": {
+          "first_gold": null
+        },
+        "q5502": {
+          "first_gold": null
+        },
+        "q5503": {
+          "first_gold": null
+        },
+        "q5504": {
+          "first_gold": null
+        },
+        "q5505": {
+          "first_gold": null
+        },
+        "q5506": {
+          "first_gold": null
+        },
+        "q5507": {
+          "first_gold": null
+        },
+        "q5508": {
+          "first_gold": null
+        },
+        "q5509": {
+          "first_gold": null
+        },
+        "q5510": {
+          "first_gold": null
+        },
+        "q5511": {
+          "first_gold": null
+        },
+        "q5512": {
+          "first_gold": null
+        },
+        "q5513": {
+          "first_gold": null
+        },
+        "q5514": {
+          "first_gold": null
+        },
+        "q5515": {
+          "first_gold": null
+        },
+        "q5516": {
+          "first_gold": null
+        },
+        "q5517": {
+          "first_gold": null
+        },
+        "q5518": {
+          "first_gold": null
+        },
+        "q5519": {
+          "first_gold": null
+        },
+        "q5520": {
+          "first_gold": null
+        },
+        "q5521": {
+          "first_gold": null
+        },
+        "q5522": {
+          "first_gold": null
+        },
+        "q5523": {
+          "first_gold": null
+        },
+        "q5524": {
+          "first_gold": null
+        },
+        "q5525": {
+          "first_gold": null
+        },
+        "q5526": {
+          "first_gold": null
+        },
+        "q5527": {
+          "first_gold": null
+        },
+        "q5528": {
+          "first_gold": null
+        },
+        "q5529": {
+          "first_gold": null
+        },
+        "q5530": {
+          "first_gold": null
+        },
+        "q5531": {
+          "first_gold": null
+        },
+        "q5532": {
+          "first_gold": null
+        },
+        "q5533": {
+          "first_gold": null
+        },
+        "q5534": {
+          "first_gold": null
+        },
+        "q5535": {
+          "first_gold": null
+        },
+        "q5536": {
+          "first_gold": null
+        },
+        "q5537": {
+          "first_gold": null
+        },
+        "q5538": {
+          "first_gold": null
+        },
+        "q5539": {
+          "first_gold": null
+        },
+        "q5540": {
+          "first_gold": null
+        },
+        "q5541": {
+          "first_gold": null
+        },
+        "q5542": {
+          "first_gold": null
+        },
+        "q5543": {
+          "first_gold": null
+        },
+        "q5544": {
+          "first_gold": null
+        },
+        "q5545": {
+          "first_gold": null
+        },
+        "q5546": {
+          "first_gold": null
+        },
+        "q5547": {
+          "first_gold": null
+        },
+        "q5548": {
+          "first_gold": null
+        },
+        "q5549": {
+          "first_gold": null
+        },
+        "q5550": {
+          "first_gold": null
+        },
+        "q5551": {
+          "first_gold": null
+        },
+        "q5552": {
+          "first_gold": null
+        },
+        "q5553": {
+          "first_gold": null
+        },
+        "q5554": {
+          "first_gold": null
+        },
+        "q5555": {
+          "first_gold": null
+        },
+        "q5556": {
+          "first_gold": null
+        },
+        "q5557": {
+          "first_gold": null
+        },
+        "q5558": {
+          "first_gold": null
+        },
+        "q5559": {
+          "first_gold": null
+        },
+        "q5560": {
+          "first_gold": null
+        },
+        "q5561": {
+          "first_gold": null
+        },
+        "q5562": {
+          "first_gold": null
+        },
+        "q5563": {
+          "first_gold": null
+        },
+        "q5564": {
+          "first_gold": null
+        },
+        "q5565": {
+          "first_gold": null
+        },
+        "q5566": {
+          "first_gold": null
+        },
+        "q5567": {
+          "first_gold": null
+        },
+        "q5568": {
+          "first_gold": null
+        },
+        "q5569": {
+          "first_gold": null
+        },
+        "q5570": {
+          "first_gold": null
+        },
+        "q5571": {
+          "first_gold": null
+        },
+        "q5572": {
+          "first_gold": null
+        },
+        "q5573": {
+          "first_gold": null
+        },
+        "q5574": {
+          "first_gold": null
+        },
+        "q5575": {
+          "first_gold": null
+        },
+        "q5576": {
+          "first_gold": null
+        },
+        "q5577": {
+          "first_gold": null
+        },
+        "q5578": {
+          "first_gold": null
+        },
+        "q5579": {
+          "first_gold": null
+        },
+        "q5580": {
+          "first_gold": null
+        },
+        "q5581": {
+          "first_gold": null
+        },
+        "q5582": {
+          "first_gold": null
+        },
+        "q5583": {
+          "first_gold": null
+        },
+        "q5584": {
+          "first_gold": null
+        },
+        "q5585": {
+          "first_gold": null
+        },
+        "q5586": {
+          "first_gold": null
+        },
+        "q5587": {
+          "first_gold": null
+        },
+        "q5588": {
+          "first_gold": null
+        },
+        "q5589": {
+          "first_gold": null
+        },
+        "q5590": {
+          "first_gold": null
+        },
+        "q5591": {
+          "first_gold": null
+        },
+        "q5592": {
+          "first_gold": null
+        },
+        "q5593": {
+          "first_gold": null
+        },
+        "q5594": {
+          "first_gold": null
+        },
+        "q5595": {
+          "first_gold": null
+        },
+        "q5596": {
+          "first_gold": null
+        },
+        "q5597": {
+          "first_gold": null
+        },
+        "q5598": {
+          "first_gold": null
+        },
+        "q5599": {
+          "first_gold": null
+        },
+        "q5600": {
+          "first_gold": null
+        },
+        "q5601": {
+          "first_gold": null
+        },
+        "q5602": {
+          "first_gold": null
+        },
+        "q5603": {
+          "first_gold": null
+        },
+        "q5604": {
+          "first_gold": null
+        },
+        "q5605": {
+          "first_gold": null
+        },
+        "q5606": {
+          "first_gold": null
+        },
+        "q5607": {
+          "first_gold": null
+        },
+        "q5608": {
+          "first_gold": null
+        },
+        "q5609": {
+          "first_gold": null
+        },
+        "q5610": {
+          "first_gold": null
+        },
+        "q5611": {
+          "first_gold": null
+        },
+        "q5612": {
+          "first_gold": null
+        },
+        "q5613": {
+          "first_gold": null
+        },
+        "q5614": {
+          "first_gold": null
+        },
+        "q5615": {
+          "first_gold": null
+        },
+        "q5616": {
+          "first_gold": null
+        },
+        "q5617": {
+          "first_gold": null
+        },
+        "q5618": {
+          "first_gold": null
+        },
+        "q5619": {
+          "first_gold": null
+        },
+        "q5620": {
+          "first_gold": null
+        },
+        "q5621": {
+          "first_gold": null
+        },
+        "q5622": {
+          "first_gold": null
+        },
+        "q5623": {
+          "first_gold": null
+        },
+        "q5624": {
+          "first_gold": null
+        },
+        "q5625": {
+          "first_gold": null
+        },
+        "q5626": {
+          "first_gold": null
+        },
+        "q5627": {
+          "first_gold": null
+        },
+        "q5628": {
+          "first_gold": null
+        },
+        "q5629": {
+          "first_gold": null
+        },
+        "q5630": {
+          "first_gold": null
+        },
+        "q5631": {
+          "first_gold": null
+        },
+        "q5632": {
+          "first_gold": null
+        },
+        "q5633": {
+          "first_gold": null
+        },
+        "q5634": {
+          "first_gold": null
+        },
+        "q5635": {
+          "first_gold": null
+        },
+        "q5636": {
+          "first_gold": null
+        },
+        "q5637": {
+          "first_gold": null
+        },
+        "q5638": {
+          "first_gold": null
+        },
+        "q5639": {
+          "first_gold": null
+        },
+        "q5640": {
+          "first_gold": null
+        },
+        "q5641": {
+          "first_gold": null
+        },
+        "q5642": {
+          "first_gold": null
+        },
+        "q5643": {
+          "first_gold": null
+        },
+        "q5644": {
+          "first_gold": null
+        },
+        "q5645": {
+          "first_gold": null
+        },
+        "q5646": {
+          "first_gold": null
+        },
+        "q5647": {
+          "first_gold": null
+        },
+        "q5648": {
+          "first_gold": null
+        },
+        "q5649": {
+          "first_gold": null
+        },
+        "q5650": {
+          "first_gold": null
+        },
+        "q5651": {
+          "first_gold": null
+        },
+        "q5652": {
+          "first_gold": null
+        },
+        "q5653": {
+          "first_gold": null
+        },
+        "q5654": {
+          "first_gold": null
+        },
+        "q5655": {
+          "first_gold": null
+        },
+        "q5656": {
+          "first_gold": null
+        },
+        "q5657": {
+          "first_gold": null
+        },
+        "q5658": {
+          "first_gold": null
+        },
+        "q5659": {
+          "first_gold": null
+        },
+        "q5660": {
+          "first_gold": null
+        },
+        "q5661": {
+          "first_gold": null
+        },
+        "q5662": {
+          "first_gold": null
+        },
+        "q5663": {
+          "first_gold": null
+        },
+        "q5664": {
+          "first_gold": null
+        },
+        "q5665": {
+          "first_gold": null
+        },
+        "q5666": {
+          "first_gold": null
+        },
+        "q5667": {
+          "first_gold": 1
+        },
+        "q5668": {
+          "first_gold": null
+        },
+        "q5669": {
+          "first_gold": null
+        },
+        "q5670": {
+          "first_gold": null
+        },
+        "q5671": {
+          "first_gold": null
+        },
+        "q5672": {
+          "first_gold": null
+        },
+        "q5673": {
+          "first_gold": null
+        },
+        "q5674": {
+          "first_gold": null
+        },
+        "q5675": {
+          "first_gold": null
+        },
+        "q5676": {
+          "first_gold": null
+        },
+        "q5677": {
+          "first_gold": null
+        },
+        "q5678": {
+          "first_gold": null
+        },
+        "q5679": {
+          "first_gold": null
+        },
+        "q5680": {
+          "first_gold": null
+        },
+        "q5681": {
+          "first_gold": null
+        },
+        "q5682": {
+          "first_gold": null
+        },
+        "q5683": {
+          "first_gold": null
+        },
+        "q5684": {
+          "first_gold": null
+        },
+        "q5685": {
+          "first_gold": null
+        },
+        "q5686": {
+          "first_gold": null
+        },
+        "q5687": {
+          "first_gold": null
+        },
+        "q5688": {
+          "first_gold": null
+        },
+        "q5689": {
+          "first_gold": null
+        },
+        "q5690": {
+          "first_gold": null
+        },
+        "q5691": {
+          "first_gold": null
+        },
+        "q5692": {
+          "first_gold": null
+        },
+        "q5693": {
+          "first_gold": null
+        },
+        "q5694": {
+          "first_gold": null
+        },
+        "q5695": {
+          "first_gold": null
+        },
+        "q5696": {
+          "first_gold": null
+        },
+        "q5697": {
+          "first_gold": null
+        },
+        "q5698": {
+          "first_gold": null
+        },
+        "q5699": {
+          "first_gold": null
+        },
+        "q5700": {
+          "first_gold": null
+        },
+        "q5701": {
+          "first_gold": null
+        },
+        "q5702": {
+          "first_gold": null
+        },
+        "q5703": {
+          "first_gold": null
+        },
+        "q5704": {
+          "first_gold": null
+        },
+        "q5705": {
+          "first_gold": null
+        },
+        "q5706": {
+          "first_gold": null
+        },
+        "q5707": {
+          "first_gold": null
+        },
+        "q5708": {
+          "first_gold": 12
+        },
+        "q5709": {
+          "first_gold": null
+        },
+        "q5710": {
+          "first_gold": null
+        },
+        "q5711": {
+          "first_gold": null
+        },
+        "q5712": {
+          "first_gold": null
+        },
+        "q5713": {
+          "first_gold": null
+        },
+        "q5714": {
+          "first_gold": null
+        },
+        "q5715": {
+          "first_gold": null
+        },
+        "q5716": {
+          "first_gold": null
+        },
+        "q5717": {
+          "first_gold": null
+        },
+        "q5718": {
+          "first_gold": null
+        },
+        "q5719": {
+          "first_gold": null
+        },
+        "q5720": {
+          "first_gold": null
+        },
+        "q5721": {
+          "first_gold": null
+        },
+        "q5722": {
+          "first_gold": null
+        },
+        "q5723": {
+          "first_gold": null
+        },
+        "q5724": {
+          "first_gold": null
+        },
+        "q5725": {
+          "first_gold": null
+        },
+        "q5726": {
+          "first_gold": null
+        },
+        "q5727": {
+          "first_gold": null
+        },
+        "q5728": {
+          "first_gold": null
+        },
+        "q5729": {
+          "first_gold": null
+        },
+        "q5730": {
+          "first_gold": null
+        },
+        "q5731": {
+          "first_gold": null
+        },
+        "q5732": {
+          "first_gold": null
+        },
+        "q5733": {
+          "first_gold": null
+        },
+        "q5734": {
+          "first_gold": null
+        },
+        "q5735": {
+          "first_gold": null
+        },
+        "q5736": {
+          "first_gold": null
+        },
+        "q5737": {
+          "first_gold": null
+        },
+        "q5738": {
+          "first_gold": null
+        },
+        "q5739": {
+          "first_gold": null
+        },
+        "q5740": {
+          "first_gold": null
+        },
+        "q5741": {
+          "first_gold": null
+        },
+        "q5742": {
+          "first_gold": null
+        },
+        "q5743": {
+          "first_gold": null
+        },
+        "q5744": {
+          "first_gold": null
+        },
+        "q5745": {
+          "first_gold": null
+        },
+        "q5746": {
+          "first_gold": null
+        },
+        "q5747": {
+          "first_gold": null
+        },
+        "q5748": {
+          "first_gold": null
+        },
+        "q5749": {
+          "first_gold": null
+        },
+        "q5750": {
+          "first_gold": null
+        },
+        "q5751": {
+          "first_gold": null
+        },
+        "q5752": {
+          "first_gold": null
+        },
+        "q5753": {
+          "first_gold": null
+        },
+        "q5754": {
+          "first_gold": null
+        },
+        "q5755": {
+          "first_gold": null
+        },
+        "q5756": {
+          "first_gold": null
+        },
+        "q5757": {
+          "first_gold": null
+        },
+        "q5758": {
+          "first_gold": null
+        },
+        "q5759": {
+          "first_gold": null
+        },
+        "q5760": {
+          "first_gold": null
+        },
+        "q5761": {
+          "first_gold": null
+        },
+        "q5762": {
+          "first_gold": null
+        },
+        "q5763": {
+          "first_gold": null
+        },
+        "q5764": {
+          "first_gold": null
+        },
+        "q5765": {
+          "first_gold": null
+        },
+        "q5766": {
+          "first_gold": null
+        },
+        "q5767": {
+          "first_gold": null
+        },
+        "q5768": {
+          "first_gold": null
+        },
+        "q5769": {
+          "first_gold": null
+        },
+        "q5770": {
+          "first_gold": null
+        },
+        "q5771": {
+          "first_gold": null
+        },
+        "q5772": {
+          "first_gold": null
+        },
+        "q5773": {
+          "first_gold": null
+        },
+        "q5774": {
+          "first_gold": null
+        },
+        "q5775": {
+          "first_gold": null
+        },
+        "q5776": {
+          "first_gold": null
+        },
+        "q5777": {
+          "first_gold": null
+        },
+        "q5778": {
+          "first_gold": null
+        },
+        "q5779": {
+          "first_gold": null
+        },
+        "q5780": {
+          "first_gold": null
+        },
+        "q5781": {
+          "first_gold": null
+        },
+        "q5782": {
+          "first_gold": null
+        },
+        "q5783": {
+          "first_gold": null
+        },
+        "q5784": {
+          "first_gold": null
+        },
+        "q5785": {
+          "first_gold": null
+        },
+        "q5786": {
+          "first_gold": null
+        },
+        "q5787": {
+          "first_gold": null
+        },
+        "q5788": {
+          "first_gold": null
+        },
+        "q5789": {
+          "first_gold": null
+        },
+        "q5790": {
+          "first_gold": null
+        },
+        "q5791": {
+          "first_gold": null
+        },
+        "q5792": {
+          "first_gold": null
+        },
+        "q5793": {
+          "first_gold": null
+        },
+        "q5794": {
+          "first_gold": null
+        },
+        "q5795": {
+          "first_gold": null
+        },
+        "q5796": {
+          "first_gold": null
+        },
+        "q5797": {
+          "first_gold": null
+        },
+        "q5798": {
+          "first_gold": null
+        },
+        "q5799": {
+          "first_gold": null
+        },
+        "q5800": {
+          "first_gold": null
+        },
+        "q5801": {
+          "first_gold": null
+        },
+        "q5802": {
+          "first_gold": null
+        },
+        "q5803": {
+          "first_gold": null
+        },
+        "q5804": {
+          "first_gold": null
+        },
+        "q5805": {
+          "first_gold": null
+        },
+        "q5806": {
+          "first_gold": null
+        },
+        "q5807": {
+          "first_gold": null
+        },
+        "q5808": {
+          "first_gold": null
+        },
+        "q5809": {
+          "first_gold": null
+        },
+        "q5810": {
+          "first_gold": null
+        },
+        "q5811": {
+          "first_gold": null
+        },
+        "q5812": {
+          "first_gold": null
+        },
+        "q5813": {
+          "first_gold": null
+        },
+        "q5814": {
+          "first_gold": null
+        },
+        "q5815": {
+          "first_gold": null
+        },
+        "q5816": {
+          "first_gold": null
+        },
+        "q5817": {
+          "first_gold": null
+        },
+        "q5818": {
+          "first_gold": null
+        },
+        "q5819": {
+          "first_gold": null
+        },
+        "q5820": {
+          "first_gold": null
+        },
+        "q5821": {
+          "first_gold": null
+        },
+        "q5822": {
+          "first_gold": null
+        },
+        "q5823": {
+          "first_gold": null
+        },
+        "q5824": {
+          "first_gold": null
+        },
+        "q5825": {
+          "first_gold": null
+        },
+        "q5826": {
+          "first_gold": null
+        },
+        "q5827": {
+          "first_gold": null
+        },
+        "q5828": {
+          "first_gold": null
+        },
+        "q5829": {
+          "first_gold": null
+        },
+        "q5830": {
+          "first_gold": null
+        },
+        "q5831": {
+          "first_gold": null
+        },
+        "q5832": {
+          "first_gold": null
+        },
+        "q5833": {
+          "first_gold": null
+        },
+        "q5834": {
+          "first_gold": null
+        },
+        "q5835": {
+          "first_gold": null
+        },
+        "q5836": {
+          "first_gold": null
+        },
+        "q5837": {
+          "first_gold": null
+        },
+        "q5838": {
+          "first_gold": null
+        },
+        "q5839": {
+          "first_gold": null
+        },
+        "q5840": {
+          "first_gold": null
+        },
+        "q5841": {
+          "first_gold": null
+        },
+        "q5842": {
+          "first_gold": null
+        },
+        "q5843": {
+          "first_gold": null
+        },
+        "q5844": {
+          "first_gold": null
+        },
+        "q5845": {
+          "first_gold": null
+        },
+        "q5846": {
+          "first_gold": null
+        },
+        "q5847": {
+          "first_gold": null
+        },
+        "q5848": {
+          "first_gold": null
+        },
+        "q5849": {
+          "first_gold": null
+        },
+        "q5850": {
+          "first_gold": null
+        },
+        "q5851": {
+          "first_gold": null
+        },
+        "q5852": {
+          "first_gold": null
+        },
+        "q5853": {
+          "first_gold": null
+        },
+        "q5854": {
+          "first_gold": null
+        },
+        "q5855": {
+          "first_gold": null
+        },
+        "q5856": {
+          "first_gold": null
+        },
+        "q5857": {
+          "first_gold": null
+        },
+        "q5858": {
+          "first_gold": null
+        },
+        "q5859": {
+          "first_gold": null
+        },
+        "q5860": {
+          "first_gold": null
+        },
+        "q5861": {
+          "first_gold": null
+        },
+        "q5862": {
+          "first_gold": null
+        },
+        "q5863": {
+          "first_gold": null
+        },
+        "q5864": {
+          "first_gold": null
+        },
+        "q5865": {
+          "first_gold": 1
+        },
+        "q5866": {
+          "first_gold": null
+        },
+        "q5867": {
+          "first_gold": null
+        },
+        "q5868": {
+          "first_gold": null
+        },
+        "q5869": {
+          "first_gold": null
+        },
+        "q5870": {
+          "first_gold": null
+        },
+        "q5871": {
+          "first_gold": null
+        },
+        "q5872": {
+          "first_gold": null
+        },
+        "q5873": {
+          "first_gold": null
+        },
+        "q5874": {
+          "first_gold": null
+        },
+        "q5875": {
+          "first_gold": null
+        },
+        "q5876": {
+          "first_gold": null
+        },
+        "q5877": {
+          "first_gold": null
+        },
+        "q5878": {
+          "first_gold": null
+        },
+        "q5879": {
+          "first_gold": null
+        },
+        "q5880": {
+          "first_gold": null
+        },
+        "q5881": {
+          "first_gold": null
+        },
+        "q5882": {
+          "first_gold": null
+        },
+        "q5883": {
+          "first_gold": null
+        },
+        "q5884": {
+          "first_gold": null
+        },
+        "q5885": {
+          "first_gold": null
+        },
+        "q5886": {
+          "first_gold": null
+        },
+        "q5887": {
+          "first_gold": null
+        },
+        "q5888": {
+          "first_gold": null
+        },
+        "q5889": {
+          "first_gold": null
+        },
+        "q5890": {
+          "first_gold": null
+        },
+        "q5891": {
+          "first_gold": null
+        },
+        "q5892": {
+          "first_gold": null
+        },
+        "q5893": {
+          "first_gold": null
+        },
+        "q5894": {
+          "first_gold": null
+        },
+        "q5895": {
+          "first_gold": null
+        },
+        "q5896": {
+          "first_gold": null
+        },
+        "q5897": {
+          "first_gold": null
+        },
+        "q5898": {
+          "first_gold": null
+        },
+        "q5899": {
+          "first_gold": null
+        },
+        "q5900": {
+          "first_gold": null
+        },
+        "q5901": {
+          "first_gold": null
+        },
+        "q5902": {
+          "first_gold": null
+        },
+        "q5903": {
+          "first_gold": null
+        },
+        "q5904": {
+          "first_gold": null
+        },
+        "q5905": {
+          "first_gold": null
+        },
+        "q5906": {
+          "first_gold": null
+        },
+        "q5907": {
+          "first_gold": null
+        },
+        "q5908": {
+          "first_gold": null
+        },
+        "q5909": {
+          "first_gold": null
+        },
+        "q5910": {
+          "first_gold": null
+        },
+        "q5911": {
+          "first_gold": null
+        },
+        "q5912": {
+          "first_gold": null
+        },
+        "q5913": {
+          "first_gold": null
+        },
+        "q5914": {
+          "first_gold": null
+        },
+        "q5915": {
+          "first_gold": null
+        },
+        "q5916": {
+          "first_gold": null
+        },
+        "q5917": {
+          "first_gold": null
+        },
+        "q5918": {
+          "first_gold": null
+        },
+        "q5919": {
+          "first_gold": null
+        },
+        "q5920": {
+          "first_gold": null
+        },
+        "q5921": {
+          "first_gold": null
+        },
+        "q5922": {
+          "first_gold": null
+        },
+        "q5923": {
+          "first_gold": null
+        },
+        "q5924": {
+          "first_gold": null
+        },
+        "q5925": {
+          "first_gold": null
+        },
+        "q5926": {
+          "first_gold": null
+        },
+        "q5927": {
+          "first_gold": null
+        },
+        "q5928": {
+          "first_gold": null
+        },
+        "q5929": {
+          "first_gold": null
+        },
+        "q5930": {
+          "first_gold": null
+        },
+        "q5931": {
+          "first_gold": null
+        },
+        "q5932": {
+          "first_gold": null
+        },
+        "q5933": {
+          "first_gold": null
+        },
+        "q5934": {
+          "first_gold": null
+        },
+        "q5935": {
+          "first_gold": null
+        },
+        "q5936": {
+          "first_gold": null
+        },
+        "q5937": {
+          "first_gold": null
+        },
+        "q5938": {
+          "first_gold": null
+        },
+        "q5939": {
+          "first_gold": null
+        },
+        "q5940": {
+          "first_gold": null
+        },
+        "q5941": {
+          "first_gold": null
+        },
+        "q5942": {
+          "first_gold": null
+        },
+        "q5943": {
+          "first_gold": null
+        },
+        "q5944": {
+          "first_gold": null
+        },
+        "q5945": {
+          "first_gold": null
+        },
+        "q5946": {
+          "first_gold": null
+        },
+        "q5947": {
+          "first_gold": null
+        },
+        "q5948": {
+          "first_gold": null
+        },
+        "q5949": {
+          "first_gold": null
+        },
+        "q5950": {
+          "first_gold": null
+        },
+        "q5951": {
+          "first_gold": null
+        },
+        "q5952": {
+          "first_gold": null
+        },
+        "q5953": {
+          "first_gold": null
+        },
+        "q5954": {
+          "first_gold": null
+        },
+        "q5955": {
+          "first_gold": null
+        },
+        "q5956": {
+          "first_gold": null
+        },
+        "q5957": {
+          "first_gold": null
+        },
+        "q5958": {
+          "first_gold": null
+        },
+        "q5959": {
+          "first_gold": null
+        },
+        "q5960": {
+          "first_gold": null
+        },
+        "q5961": {
+          "first_gold": null
+        },
+        "q5962": {
+          "first_gold": null
+        },
+        "q5963": {
+          "first_gold": null
+        },
+        "q5964": {
+          "first_gold": null
+        },
+        "q5965": {
+          "first_gold": null
+        },
+        "q5966": {
+          "first_gold": null
+        },
+        "q5967": {
+          "first_gold": null
+        },
+        "q5968": {
+          "first_gold": null
+        },
+        "q5969": {
+          "first_gold": null
+        },
+        "q5970": {
+          "first_gold": null
+        },
+        "q5971": {
+          "first_gold": null
+        },
+        "q5972": {
+          "first_gold": null
+        },
+        "q5973": {
+          "first_gold": null
+        },
+        "q5974": {
+          "first_gold": null
+        },
+        "q5975": {
+          "first_gold": null
+        },
+        "q5976": {
+          "first_gold": null
+        },
+        "q5977": {
+          "first_gold": null
+        },
+        "q5978": {
+          "first_gold": null
+        },
+        "q5979": {
+          "first_gold": null
+        },
+        "q5980": {
+          "first_gold": null
+        },
+        "q5981": {
+          "first_gold": null
+        },
+        "q5982": {
+          "first_gold": null
+        },
+        "q5983": {
+          "first_gold": null
+        },
+        "q5984": {
+          "first_gold": null
+        },
+        "q5985": {
+          "first_gold": null
+        },
+        "q5986": {
+          "first_gold": null
+        },
+        "q5987": {
+          "first_gold": null
+        },
+        "q5988": {
+          "first_gold": null
+        },
+        "q5989": {
+          "first_gold": null
+        },
+        "q5990": {
+          "first_gold": null
+        },
+        "q5991": {
+          "first_gold": 6
+        },
+        "q5992": {
+          "first_gold": null
+        },
+        "q5993": {
+          "first_gold": null
+        },
+        "q5994": {
+          "first_gold": null
+        },
+        "q5995": {
+          "first_gold": null
+        },
+        "q5996": {
+          "first_gold": null
+        },
+        "q5997": {
+          "first_gold": null
+        },
+        "q5998": {
+          "first_gold": null
+        },
+        "q5999": {
+          "first_gold": null
+        }
+      }
+    },
+    "test": {
+      "n_queries": 648,
+      "scores": {
+        "1": {
+          "recall": 0.0015432098765432098,
+          "precision": 0.0015432098765432098,
+          "mrr": 0.0015432098765432098,
+          "ndcg": 0.0015432098765432098
+        },
+        "5": {
+          "recall": 0.00030864197530864197,
+          "precision": 0.00030864197530864197,
+          "mrr": 0.0015432098765432098,
+          "ndcg": 0.0005233953785086669
+        },
+        "10": {
+          "recall": 0.00025720164609053495,
+          "precision": 0.00015432098765432098,
+          "mrr": 0.0015432098765432098,
+          "ndcg": 0.00046697903317718123
+        },
+        "20": {
+          "recall": 0.0010288065843621398,
+          "precision": 0.00015432098765432098,
+          "mrr": 0.0016460905349794238,
+          "ndcg": 0.0007035327340897809
+        }
+      },
+      "per_query": {
+        "q6000": {
+          "first_gold": null
+        },
+        "q6001": {
+          "first_gold": null
+        },
+        "q6002": {
+          "first_gold": null
+        },
+        "q6003": {
+          "first_gold": null
+        },
+        "q6004": {
+          "first_gold": null
+        },
+        "q6005": {
+          "first_gold": null
+        },
+        "q6006": {
+          "first_gold": null
+        },
+        "q6007": {
+          "first_gold": null
+        },
+        "q6008": {
+          "first_gold": null
+        },
+        "q6009": {
+          "first_gold": null
+        },
+        "q6010": {
+          "first_gold": null
+        },
+        "q6011": {
+          "first_gold": null
+        },
+        "q6012": {
+          "first_gold": null
+        },
+        "q6013": {
+          "first_gold": null
+        },
+        "q6014": {
+          "first_gold": null
+        },
+        "q6015": {
+          "first_gold": null
+        },
+        "q6016": {
+          "first_gold": null
+        },
+        "q6017": {
+          "first_gold": null
+        },
+        "q6018": {
+          "first_gold": null
+        },
+        "q6019": {
+          "first_gold": null
+        },
+        "q6020": {
+          "first_gold": null
+        },
+        "q6021": {
+          "first_gold": null
+        },
+        "q6022": {
+          "first_gold": null
+        },
+        "q6023": {
+          "first_gold": null
+        },
+        "q6024": {
+          "first_gold": null
+        },
+        "q6025": {
+          "first_gold": null
+        },
+        "q6026": {
+          "first_gold": null
+        },
+        "q6027": {
+          "first_gold": null
+        },
+        "q6028": {
+          "first_gold": null
+        },
+        "q6029": {
+          "first_gold": null
+        },
+        "q6030": {
+          "first_gold": null
+        },
+        "q6031": {
+          "first_gold": null
+        },
+        "q6032": {
+          "first_gold": null
+        },
+        "q6033": {
+          "first_gold": null
+        },
+        "q6034": {
+          "first_gold": null
+        },
+        "q6035": {
+          "first_gold": null
+        },
+        "q6036": {
+          "first_gold": null
+        },
+        "q6037": {
+          "first_gold": null
+        },
+        "q6038": {
+          "first_gold": null
+        },
+        "q6039": {
+          "first_gold": null
+        },
+        "q6040": {
+          "first_gold": null
+        },
+        "q6041": {
+          "first_gold": null
+        },
+        "q6042": {
+          "first_gold": null
+        },
+        "q6043": {
+          "first_gold": null
+        },
+        "q6044": {
+          "first_gold": null
+        },
+        "q6045": {
+          "first_gold": null
+        },
+        "q6046": {
+          "first_gold": null
+        },
+        "q6047": {
+          "first_gold": null
+        },
+        "q6048": {
+          "first_gold": null
+        },
+        "q6049": {
+          "first_gold": null
+        },
+        "q6050": {
+          "first_gold": null
+        },
+        "q6051": {
+          "first_gold": null
+        },
+        "q6052": {
+          "first_gold": null
+        },
+        "q6053": {
+          "first_gold": null
+        },
+        "q6054": {
+          "first_gold": null
+        },
+        "q6055": {
+          "first_gold": null
+        },
+        "q6056": {
+          "first_gold": null
+        },
+        "q6057": {
+          "first_gold": null
+        },
+        "q6058": {
+          "first_gold": null
+        },
+        "q6059": {
+          "first_gold": null
+        },
+        "q6060": {
+          "first_gold": null
+        },
+        "q6061": {
+          "first_gold": null
+        },
+        "q6062": {
+          "first_gold": null
+        },
+        "q6063": {
+          "first_gold": null
+        },
+        "q6064": {
+          "first_gold": null
+        },
+        "q6065": {
+          "first_gold": null
+        },
+        "q6066": {
+          "first_gold": null
+        },
+        "q6067": {
+          "first_gold": null
+        },
+        "q6068": {
+          "first_gold": null
+        },
+        "q6069": {
+          "first_gold": null
+        },
+        "q6070": {
+          "first_gold": null
+        },
+        "q6071": {
+          "first_gold": null
+        },
+        "q6072": {
+          "first_gold": null
+        },
+        "q6073": {
+          "first_gold": null
+        },
+        "q6074": {
+          "first_gold": null
+        },
+        "q6075": {
+          "first_gold": null
+        },
+        "q6076": {
+          "first_gold": null
+        },
+        "q6077": {
+          "first_gold": null
+        },
+        "q6078": {
+          "first_gold": null
+        },
+        "q6079": {
+          "first_gold": null
+        },
+        "q6080": {
+          "first_gold": null
+        },
+        "q6081": {
+          "first_gold": null
+        },
+        "q6082": {
+          "first_gold": null
+        },
+        "q6083": {
+          "first_gold": null
+        },
+        "q6084": {
+          "first_gold": null
+        },
+        "q6085": {
+          "first_gold": null
+        },
+        "q6086": {
+          "first_gold": null
+        },
+        "q6087": {
+          "first_gold": null
+        },
+        "q6088": {
+          "first_gold": null
+        },
+        "q6089": {
+          "first_gold": null
+        },
+        "q6090": {
+          "first_gold": null
+        },
+        "q6091": {
+          "first_gold": null
+        },
+        "q6092": {
+          "first_gold": null
+        },
+        "q6093": {
+          "first_gold": null
+        },
+        "q6094": {
+          "first_gold": null
+        },
+        "q6095": {
+          "first_gold": null
+        },
+        "q6096": {
+          "first_gold": null
+        },
+        "q6097": {
+          "first_gold": null
+        },
+        "q6098": {
+          "first_gold": null
+        },
+        "q6099": {
+          "first_gold": null
+        },
+        "q6100": {
+          "first_gold": null
+        },
+        "q6101": {
+          "first_gold": null
+        },
+        "q6102": {
+          "first_gold": null
+        },
+        "q6103": {
+          "first_gold": null
+        },
+        "q6104": {
+          "first_gold": null
+        },
+        "q6105": {
+          "first_gold": null
+        },
+        "q6106": {
+          "first_gold": null
+        },
+        "q6107": {
+          "first_gold": null
+        },
+        "q6108": {
+          "first_gold": null
+        },
+        "q6109": {
+          "first_gold": null
+        },
+        "q6110": {
+          "first_gold": null
+        },
+        "q6111": {
+          "first_gold": null
+        },
+        "q6112": {
+          "first_gold": null
+        },
+        "q6113": {
+          "first_gold": null
+        },
+        "q6114": {
+          "first_gold": null
+        },
+        "q6115": {
+          "first_gold": null
+        },
+        "q6116": {
+          "first_gold": null
+        },
+        "q6117": {
+          "first_gold": null
+        },
+        "q6118": {
+          "first_gold": null
+        },
+        "q6119": {
+          "first_gold": null
+        },
+        "q6120": {
+          "first_gold": null
+        },
+        "q6121": {
+          "first_gold": null
+        },
+        "q6122": {
+          "first_gold": null
+        },
+        "q6123": {
+          "first_gold": null
+        },
+        "q6124": {
+          "first_gold": null
+        },
+        "q6125": {
+          "first_gold": null
+        },
+        "q6126": {
+          "first_gold": null
+        },
+        "q6127": {
+          "first_gold": null
+        },
+        "q6128": {
+          "first_gold": null
+        },
+        "q6129": {
+          "first_gold": null
+        },
+        "q6130": {
+          "first_gold": null
+        },
+        "q6131": {
+          "first_gold": null
+        },
+        "q6132": {
+          "first_gold": null
+        },
+        "q6133": {
+          "first_gold": null
+        },
+        "q6134": {
+          "first_gold": null
+        },
+        "q6135": {
+          "first_gold": null
+        },
+        "q6136": {
+          "first_gold": null
+        },
+        "q6137": {
+          "first_gold": null
+        },
+        "q6138": {
+          "first_gold": null
+        },
+        "q6139": {
+          "first_gold": null
+        },
+        "q6140": {
+          "first_gold": null
+        },
+        "q6141": {
+          "first_gold": null
+        },
+        "q6142": {
+          "first_gold": null
+        },
+        "q6143": {
+          "first_gold": null
+        },
+        "q6144": {
+          "first_gold": null
+        },
+        "q6145": {
+          "first_gold": null
+        },
+        "q6146": {
+          "first_gold": null
+        },
+        "q6147": {
+          "first_gold": null
+        },
+        "q6148": {
+          "first_gold": null
+        },
+        "q6149": {
+          "first_gold": null
+        },
+        "q6150": {
+          "first_gold": null
+        },
+        "q6151": {
+          "first_gold": null
+        },
+        "q6152": {
+          "first_gold": null
+        },
+        "q6153": {
+          "first_gold": null
+        },
+        "q6154": {
+          "first_gold": null
+        },
+        "q6155": {
+          "first_gold": null
+        },
+        "q6156": {
+          "first_gold": null
+        },
+        "q6157": {
+          "first_gold": null
+        },
+        "q6158": {
+          "first_gold": null
+        },
+        "q6159": {
+          "first_gold": null
+        },
+        "q6160": {
+          "first_gold": null
+        },
+        "q6161": {
+          "first_gold": null
+        },
+        "q6162": {
+          "first_gold": null
+        },
+        "q6163": {
+          "first_gold": null
+        },
+        "q6164": {
+          "first_gold": null
+        },
+        "q6165": {
+          "first_gold": null
+        },
+        "q6166": {
+          "first_gold": null
+        },
+        "q6167": {
+          "first_gold": null
+        },
+        "q6168": {
+          "first_gold": null
+        },
+        "q6169": {
+          "first_gold": null
+        },
+        "q6170": {
+          "first_gold": null
+        },
+        "q6171": {
+          "first_gold": null
+        },
+        "q6172": {
+          "first_gold": null
+        },
+        "q6173": {
+          "first_gold": null
+        },
+        "q6174": {
+          "first_gold": null
+        },
+        "q6175": {
+          "first_gold": null
+        },
+        "q6176": {
+          "first_gold": null
+        },
+        "q6177": {
+          "first_gold": null
+        },
+        "q6178": {
+          "first_gold": null
+        },
+        "q6179": {
+          "first_gold": null
+        },
+        "q6180": {
+          "first_gold": null
+        },
+        "q6181": {
+          "first_gold": null
+        },
+        "q6182": {
+          "first_gold": null
+        },
+        "q6183": {
+          "first_gold": null
+        },
+        "q6184": {
+          "first_gold": null
+        },
+        "q6185": {
+          "first_gold": null
+        },
+        "q6186": {
+          "first_gold": null
+        },
+        "q6187": {
+          "first_gold": null
+        },
+        "q6188": {
+          "first_gold": null
+        },
+        "q6189": {
+          "first_gold": null
+        },
+        "q6190": {
+          "first_gold": null
+        },
+        "q6191": {
+          "first_gold": null
+        },
+        "q6192": {
+          "first_gold": null
+        },
+        "q6193": {
+          "first_gold": null
+        },
+        "q6194": {
+          "first_gold": null
+        },
+        "q6195": {
+          "first_gold": null
+        },
+        "q6196": {
+          "first_gold": null
+        },
+        "q6197": {
+          "first_gold": null
+        },
+        "q6198": {
+          "first_gold": null
+        },
+        "q6199": {
+          "first_gold": null
+        },
+        "q6200": {
+          "first_gold": null
+        },
+        "q6201": {
+          "first_gold": null
+        },
+        "q6202": {
+          "first_gold": null
+        },
+        "q6203": {
+          "first_gold": null
+        },
+        "q6204": {
+          "first_gold": null
+        },
+        "q6205": {
+          "first_gold": null
+        },
+        "q6206": {
+          "first_gold": null
+        },
+        "q6207": {
+          "first_gold": null
+        },
+        "q6208": {
+          "first_gold": null
+        },
+        "q6209": {
+          "first_gold": null
+        },
+        "q6210": {
+          "first_gold": null
+        },
+        "q6211": {
+          "first_gold": null
+        },
+        "q6212": {
+          "first_gold": null
+        },
+        "q6213": {
+          "first_gold": null
+        },
+        "q6214": {
+          "first_gold": null
+        },
+        "q6215": {
+          "first_gold": null
+        },
+        "q6216": {
+          "first_gold": null
+        },
+        "q6217": {
+          "first_gold": null
+        },
+        "q6218": {
+          "first_gold": null
+        },
+        "q6219": {
+          "first_gold": null
+        },
+        "q6220": {
+          "first_gold": null
+        },
+        "q6221": {
+          "first_gold": null
+        },
+        "q6222": {
+          "first_gold": null
+        },
+        "q6223": {
+          "first_gold": null
+        },
+        "q6224": {
+          "first_gold": null
+        },
+        "q6225": {
+          "first_gold": null
+        },
+        "q6226": {
+          "first_gold": null
+        },
+        "q6227": {
+          "first_gold": null
+        },
+        "q6228": {
+          "first_gold": null
+        },
+        "q6229": {
+          "first_gold": null
+        },
+        "q6230": {
+          "first_gold": null
+        },
+        "q6231": {
+          "first_gold": null
+        },
+        "q6232": {
+          "first_gold": null
+        },
+        "q6233": {
+          "first_gold": null
+        },
+        "q6234": {
+          "first_gold": null
+        },
+        "q6235": {
+          "first_gold": null
+        },
+        "q6236": {
+          "first_gold": null
+        },
+        "q6237": {
+          "first_gold": null
+        },
+        "q6238": {
+          "first_gold": null
+        },
+        "q6239": {
+          "first_gold": null
+        },
+        "q6240": {
+          "first_gold": null
+        },
+        "q6241": {
+          "first_gold": null
+        },
+        "q6242": {
+          "first_gold": null
+        },
+        "q6243": {
+          "first_gold": null
+        },
+        "q6244": {
+          "first_gold": null
+        },
+        "q6245": {
+          "first_gold": null
+        },
+        "q6246": {
+          "first_gold": null
+        },
+        "q6247": {
+          "first_gold": null
+        },
+        "q6248": {
+          "first_gold": null
+        },
+        "q6249": {
+          "first_gold": null
+        },
+        "q6250": {
+          "first_gold": null
+        },
+        "q6251": {
+          "first_gold": null
+        },
+        "q6252": {
+          "first_gold": null
+        },
+        "q6253": {
+          "first_gold": null
+        },
+        "q6254": {
+          "first_gold": null
+        },
+        "q6255": {
+          "first_gold": null
+        },
+        "q6256": {
+          "first_gold": null
+        },
+        "q6257": {
+          "first_gold": null
+        },
+        "q6258": {
+          "first_gold": null
+        },
+        "q6259": {
+          "first_gold": null
+        },
+        "q6260": {
+          "first_gold": null
+        },
+        "q6261": {
+          "first_gold": null
+        },
+        "q6262": {
+          "first_gold": null
+        },
+        "q6263": {
+          "first_gold": null
+        },
+        "q6264": {
+          "first_gold": null
+        },
+        "q6265": {
+          "first_gold": null
+        },
+        "q6266": {
+          "first_gold": null
+        },
+        "q6267": {
+          "first_gold": null
+        },
+        "q6268": {
+          "first_gold": null
+        },
+        "q6269": {
+          "first_gold": null
+        },
+        "q6270": {
+          "first_gold": null
+        },
+        "q6271": {
+          "first_gold": null
+        },
+        "q6272": {
+          "first_gold": null
+        },
+        "q6273": {
+          "first_gold": null
+        },
+        "q6274": {
+          "first_gold": null
+        },
+        "q6275": {
+          "first_gold": null
+        },
+        "q6276": {
+          "first_gold": null
+        },
+        "q6277": {
+          "first_gold": null
+        },
+        "q6278": {
+          "first_gold": null
+        },
+        "q6279": {
+          "first_gold": null
+        },
+        "q6280": {
+          "first_gold": null
+        },
+        "q6281": {
+          "first_gold": null
+        },
+        "q6282": {
+          "first_gold": null
+        },
+        "q6283": {
+          "first_gold": null
+        },
+        "q6284": {
+          "first_gold": null
+        },
+        "q6285": {
+          "first_gold": null
+        },
+        "q6286": {
+          "first_gold": null
+        },
+        "q6287": {
+          "first_gold": null
+        },
+        "q6288": {
+          "first_gold": null
+        },
+        "q6289": {
+          "first_gold": null
+        },
+        "q6290": {
+          "first_gold": null
+        },
+        "q6291": {
+          "first_gold": null
+        },
+        "q6292": {
+          "first_gold": null
+        },
+        "q6293": {
+          "first_gold": null
+        },
+        "q6294": {
+          "first_gold": null
+        },
+        "q6295": {
+          "first_gold": null
+        },
+        "q6296": {
+          "first_gold": null
+        },
+        "q6297": {
+          "first_gold": null
+        },
+        "q6298": {
+          "first_gold": null
+        },
+        "q6299": {
+          "first_gold": null
+        },
+        "q6300": {
+          "first_gold": null
+        },
+        "q6301": {
+          "first_gold": null
+        },
+        "q6302": {
+          "first_gold": null
+        },
+        "q6303": {
+          "first_gold": null
+        },
+        "q6304": {
+          "first_gold": null
+        },
+        "q6305": {
+          "first_gold": null
+        },
+        "q6306": {
+          "first_gold": null
+        },
+        "q6307": {
+          "first_gold": null
+        },
+        "q6308": {
+          "first_gold": null
+        },
+        "q6309": {
+          "first_gold": null
+        },
+        "q6310": {
+          "first_gold": null
+        },
+        "q6311": {
+          "first_gold": null
+        },
+        "q6312": {
+          "first_gold": null
+        },
+        "q6313": {
+          "first_gold": null
+        },
+        "q6314": {
+          "first_gold": null
+        },
+        "q6315": {
+          "first_gold": null
+        },
+        "q6316": {
+          "first_gold": null
+        },
+        "q6317": {
+          "first_gold": null
+        },
+        "q6318": {
+          "first_gold": null
+        },
+        "q6319": {
+          "first_gold": null
+        },
+        "q6320": {
+          "first_gold": null
+        },
+        "q6321": {
+          "first_gold": null
+        },
+        "q6322": {
+          "first_gold": null
+        },
+        "q6323": {
+          "first_gold": null
+        },
+        "q6324": {
+          "first_gold": null
+        },
+        "q6325": {
+          "first_gold": null
+        },
+        "q6326": {
+          "first_gold": null
+        },
+        "q6327": {
+          "first_gold": null
+        },
+        "q6328": {
+          "first_gold": null
+        },
+        "q6329": {
+          "first_gold": null
+        },
+        "q6330": {
+          "first_gold": null
+        },
+        "q6331": {
+          "first_gold": null
+        },
+        "q6332": {
+          "first_gold": null
+        },
+        "q6333": {
+          "first_gold": null
+        },
+        "q6334": {
+          "first_gold": null
+        },
+        "q6335": {
+          "first_gold": null
+        },
+        "q6336": {
+          "first_gold": null
+        },
+        "q6337": {
+          "first_gold": null
+        },
+        "q6338": {
+          "first_gold": null
+        },
+        "q6339": {
+          "first_gold": null
+        },
+        "q6340": {
+          "first_gold": null
+        },
+        "q6341": {
+          "first_gold": null
+        },
+        "q6342": {
+          "first_gold": 1
+        },
+        "q6343": {
+          "first_gold": null
+        },
+        "q6344": {
+          "first_gold": null
+        },
+        "q6345": {
+          "first_gold": null
+        },
+        "q6346": {
+          "first_gold": null
+        },
+        "q6347": {
+          "first_gold": null
+        },
+        "q6348": {
+          "first_gold": null
+        },
+        "q6349": {
+          "first_gold": null
+        },
+        "q6350": {
+          "first_gold": null
+        },
+        "q6351": {
+          "first_gold": null
+        },
+        "q6352": {
+          "first_gold": null
+        },
+        "q6353": {
+          "first_gold": null
+        },
+        "q6354": {
+          "first_gold": null
+        },
+        "q6355": {
+          "first_gold": null
+        },
+        "q6356": {
+          "first_gold": null
+        },
+        "q6357": {
+          "first_gold": null
+        },
+        "q6358": {
+          "first_gold": null
+        },
+        "q6359": {
+          "first_gold": null
+        },
+        "q6360": {
+          "first_gold": null
+        },
+        "q6361": {
+          "first_gold": null
+        },
+        "q6362": {
+          "first_gold": null
+        },
+        "q6363": {
+          "first_gold": null
+        },
+        "q6364": {
+          "first_gold": null
+        },
+        "q6365": {
+          "first_gold": null
+        },
+        "q6366": {
+          "first_gold": null
+        },
+        "q6367": {
+          "first_gold": null
+        },
+        "q6368": {
+          "first_gold": null
+        },
+        "q6369": {
+          "first_gold": null
+        },
+        "q6370": {
+          "first_gold": null
+        },
+        "q6371": {
+          "first_gold": null
+        },
+        "q6372": {
+          "first_gold": null
+        },
+        "q6373": {
+          "first_gold": null
+        },
+        "q6374": {
+          "first_gold": null
+        },
+        "q6375": {
+          "first_gold": null
+        },
+        "q6376": {
+          "first_gold": null
+        },
+        "q6377": {
+          "first_gold": null
+        },
+        "q6378": {
+          "first_gold": null
+        },
+        "q6379": {
+          "first_gold": null
+        },
+        "q6380": {
+          "first_gold": null
+        },
+        "q6381": {
+          "first_gold": null
+        },
+        "q6382": {
+          "first_gold": null
+        },
+        "q6383": {
+          "first_gold": null
+        },
+        "q6384": {
+          "first_gold": null
+        },
+        "q6385": {
+          "first_gold": null
+        },
+        "q6386": {
+          "first_gold": null
+        },
+        "q6387": {
+          "first_gold": null
+        },
+        "q6388": {
+          "first_gold": null
+        },
+        "q6389": {
+          "first_gold": null
+        },
+        "q6390": {
+          "first_gold": null
+        },
+        "q6391": {
+          "first_gold": null
+        },
+        "q6392": {
+          "first_gold": null
+        },
+        "q6393": {
+          "first_gold": null
+        },
+        "q6394": {
+          "first_gold": null
+        },
+        "q6395": {
+          "first_gold": null
+        },
+        "q6396": {
+          "first_gold": null
+        },
+        "q6397": {
+          "first_gold": null
+        },
+        "q6398": {
+          "first_gold": null
+        },
+        "q6399": {
+          "first_gold": null
+        },
+        "q6400": {
+          "first_gold": null
+        },
+        "q6401": {
+          "first_gold": null
+        },
+        "q6402": {
+          "first_gold": null
+        },
+        "q6403": {
+          "first_gold": null
+        },
+        "q6404": {
+          "first_gold": null
+        },
+        "q6405": {
+          "first_gold": null
+        },
+        "q6406": {
+          "first_gold": null
+        },
+        "q6407": {
+          "first_gold": null
+        },
+        "q6408": {
+          "first_gold": null
+        },
+        "q6409": {
+          "first_gold": null
+        },
+        "q6410": {
+          "first_gold": null
+        },
+        "q6411": {
+          "first_gold": null
+        },
+        "q6412": {
+          "first_gold": null
+        },
+        "q6413": {
+          "first_gold": null
+        },
+        "q6414": {
+          "first_gold": null
+        },
+        "q6415": {
+          "first_gold": null
+        },
+        "q6416": {
+          "first_gold": null
+        },
+        "q6417": {
+          "first_gold": null
+        },
+        "q6418": {
+          "first_gold": null
+        },
+        "q6419": {
+          "first_gold": null
+        },
+        "q6420": {
+          "first_gold": null
+        },
+        "q6421": {
+          "first_gold": null
+        },
+        "q6422": {
+          "first_gold": null
+        },
+        "q6423": {
+          "first_gold": null
+        },
+        "q6424": {
+          "first_gold": null
+        },
+        "q6425": {
+          "first_gold": null
+        },
+        "q6426": {
+          "first_gold": null
+        },
+        "q6427": {
+          "first_gold": null
+        },
+        "q6428": {
+          "first_gold": null
+        },
+        "q6429": {
+          "first_gold": null
+        },
+        "q6430": {
+          "first_gold": null
+        },
+        "q6431": {
+          "first_gold": null
+        },
+        "q6432": {
+          "first_gold": null
+        },
+        "q6433": {
+          "first_gold": null
+        },
+        "q6434": {
+          "first_gold": null
+        },
+        "q6435": {
+          "first_gold": null
+        },
+        "q6436": {
+          "first_gold": null
+        },
+        "q6437": {
+          "first_gold": null
+        },
+        "q6438": {
+          "first_gold": null
+        },
+        "q6439": {
+          "first_gold": null
+        },
+        "q6440": {
+          "first_gold": null
+        },
+        "q6441": {
+          "first_gold": null
+        },
+        "q6442": {
+          "first_gold": null
+        },
+        "q6443": {
+          "first_gold": null
+        },
+        "q6444": {
+          "first_gold": null
+        },
+        "q6445": {
+          "first_gold": null
+        },
+        "q6446": {
+          "first_gold": null
+        },
+        "q6447": {
+          "first_gold": null
+        },
+        "q6448": {
+          "first_gold": null
+        },
+        "q6449": {
+          "first_gold": null
+        },
+        "q6450": {
+          "first_gold": null
+        },
+        "q6451": {
+          "first_gold": null
+        },
+        "q6452": {
+          "first_gold": null
+        },
+        "q6453": {
+          "first_gold": null
+        },
+        "q6454": {
+          "first_gold": null
+        },
+        "q6455": {
+          "first_gold": null
+        },
+        "q6456": {
+          "first_gold": null
+        },
+        "q6457": {
+          "first_gold": null
+        },
+        "q6458": {
+          "first_gold": null
+        },
+        "q6459": {
+          "first_gold": null
+        },
+        "q6460": {
+          "first_gold": null
+        },
+        "q6461": {
+          "first_gold": null
+        },
+        "q6462": {
+          "first_gold": null
+        },
+        "q6463": {
+          "first_gold": null
+        },
+        "q6464": {
+          "first_gold": null
+        },
+        "q6465": {
+          "first_gold": null
+        },
+        "q6466": {
+          "first_gold": null
+        },
+        "q6467": {
+          "first_gold": null
+        },
+        "q6468": {
+          "first_gold": null
+        },
+        "q6469": {
+          "first_gold": null
+        },
+        "q6470": {
+          "first_gold": null
+        },
+        "q6471": {
+          "first_gold": null
+        },
+        "q6472": {
+          "first_gold": null
+        },
+        "q6473": {
+          "first_gold": null
+        },
+        "q6474": {
+          "first_gold": null
+        },
+        "q6475": {
+          "first_gold": null
+        },
+        "q6476": {
+          "first_gold": null
+        },
+        "q6477": {
+          "first_gold": null
+        },
+        "q6478": {
+          "first_gold": null
+        },
+        "q6479": {
+          "first_gold": null
+        },
+        "q6480": {
+          "first_gold": null
+        },
+        "q6481": {
+          "first_gold": null
+        },
+        "q6482": {
+          "first_gold": null
+        },
+        "q6483": {
+          "first_gold": null
+        },
+        "q6484": {
+          "first_gold": null
+        },
+        "q6485": {
+          "first_gold": null
+        },
+        "q6486": {
+          "first_gold": null
+        },
+        "q6487": {
+          "first_gold": null
+        },
+        "q6488": {
+          "first_gold": null
+        },
+        "q6489": {
+          "first_gold": null
+        },
+        "q6490": {
+          "first_gold": null
+        },
+        "q6491": {
+          "first_gold": null
+        },
+        "q6492": {
+          "first_gold": null
+        },
+        "q6493": {
+          "first_gold": null
+        },
+        "q6494": {
+          "first_gold": null
+        },
+        "q6495": {
+          "first_gold": null
+        },
+        "q6496": {
+          "first_gold": null
+        },
+        "q6497": {
+          "first_gold": null
+        },
+        "q6498": {
+          "first_gold": null
+        },
+        "q6499": {
+          "first_gold": null
+        },
+        "q6500": {
+          "first_gold": null
+        },
+        "q6501": {
+          "first_gold": null
+        },
+        "q6502": {
+          "first_gold": null
+        },
+        "q6503": {
+          "first_gold": null
+        },
+        "q6504": {
+          "first_gold": null
+        },
+        "q6505": {
+          "first_gold": null
+        },
+        "q6506": {
+          "first_gold": null
+        },
+        "q6507": {
+          "first_gold": null
+        },
+        "q6508": {
+          "first_gold": null
+        },
+        "q6509": {
+          "first_gold": null
+        },
+        "q6510": {
+          "first_gold": null
+        },
+        "q6511": {
+          "first_gold": null
+        },
+        "q6512": {
+          "first_gold": null
+        },
+        "q6513": {
+          "first_gold": null
+        },
+        "q6514": {
+          "first_gold": null
+        },
+        "q6515": {
+          "first_gold": null
+        },
+        "q6516": {
+          "first_gold": null
+        },
+        "q6517": {
+          "first_gold": null
+        },
+        "q6518": {
+          "first_gold": null
+        },
+        "q6519": {
+          "first_gold": null
+        },
+        "q6520": {
+          "first_gold": null
+        },
+        "q6521": {
+          "first_gold": null
+        },
+        "q6522": {
+          "first_gold": null
+        },
+        "q6523": {
+          "first_gold": null
+        },
+        "q6524": {
+          "first_gold": null
+        },
+        "q6525": {
+          "first_gold": null
+        },
+        "q6526": {
+          "first_gold": null
+        },
+        "q6527": {
+          "first_gold": null
+        },
+        "q6528": {
+          "first_gold": null
+        },
+        "q6529": {
+          "first_gold": null
+        },
+        "q6530": {
+          "first_gold": null
+        },
+        "q6531": {
+          "first_gold": null
+        },
+        "q6532": {
+          "first_gold": null
+        },
+        "q6533": {
+          "first_gold": null
+        },
+        "q6534": {
+          "first_gold": null
+        },
+        "q6535": {
+          "first_gold": null
+        },
+        "q6536": {
+          "first_gold": null
+        },
+        "q6537": {
+          "first_gold": null
+        },
+        "q6538": {
+          "first_gold": null
+        },
+        "q6539": {
+          "first_gold": null
+        },
+        "q6540": {
+          "first_gold": null
+        },
+        "q6541": {
+          "first_gold": null
+        },
+        "q6542": {
+          "first_gold": null
+        },
+        "q6543": {
+          "first_gold": null
+        },
+        "q6544": {
+          "first_gold": null
+        },
+        "q6545": {
+          "first_gold": null
+        },
+        "q6546": {
+          "first_gold": null
+        },
+        "q6547": {
+          "first_gold": null
+        },
+        "q6548": {
+          "first_gold": null
+        },
+        "q6549": {
+          "first_gold": null
+        },
+        "q6550": {
+          "first_gold": null
+        },
+        "q6551": {
+          "first_gold": null
+        },
+        "q6552": {
+          "first_gold": null
+        },
+        "q6553": {
+          "first_gold": null
+        },
+        "q6554": {
+          "first_gold": null
+        },
+        "q6555": {
+          "first_gold": null
+        },
+        "q6556": {
+          "first_gold": null
+        },
+        "q6557": {
+          "first_gold": null
+        },
+        "q6558": {
+          "first_gold": null
+        },
+        "q6559": {
+          "first_gold": null
+        },
+        "q6560": {
+          "first_gold": null
+        },
+        "q6561": {
+          "first_gold": null
+        },
+        "q6562": {
+          "first_gold": null
+        },
+        "q6563": {
+          "first_gold": null
+        },
+        "q6564": {
+          "first_gold": null
+        },
+        "q6565": {
+          "first_gold": null
+        },
+        "q6566": {
+          "first_gold": null
+        },
+        "q6567": {
+          "first_gold": null
+        },
+        "q6568": {
+          "first_gold": null
+        },
+        "q6569": {
+          "first_gold": null
+        },
+        "q6570": {
+          "first_gold": null
+        },
+        "q6571": {
+          "first_gold": null
+        },
+        "q6572": {
+          "first_gold": null
+        },
+        "q6573": {
+          "first_gold": 15
+        },
+        "q6574": {
+          "first_gold": null
+        },
+        "q6575": {
+          "first_gold": null
+        },
+        "q6576": {
+          "first_gold": null
+        },
+        "q6577": {
+          "first_gold": null
+        },
+        "q6578": {
+          "first_gold": null
+        },
+        "q6579": {
+          "first_gold": null
+        },
+        "q6580": {
+          "first_gold": null
+        },
+        "q6581": {
+          "first_gold": null
+        },
+        "q6582": {
+          "first_gold": null
+        },
+        "q6583": {
+          "first_gold": null
+        },
+        "q6584": {
+          "first_gold": null
+        },
+        "q6585": {
+          "first_gold": null
+        },
+        "q6586": {
+          "first_gold": null
+        },
+        "q6587": {
+          "first_gold": null
+        },
+        "q6588": {
+          "first_gold": null
+        },
+        "q6589": {
+          "first_gold": null
+        },
+        "q6590": {
+          "first_gold": null
+        },
+        "q6591": {
+          "first_gold": null
+        },
+        "q6592": {
+          "first_gold": null
+        },
+        "q6593": {
+          "first_gold": null
+        },
+        "q6594": {
+          "first_gold": null
+        },
+        "q6595": {
+          "first_gold": null
+        },
+        "q6596": {
+          "first_gold": null
+        },
+        "q6597": {
+          "first_gold": null
+        },
+        "q6598": {
+          "first_gold": null
+        },
+        "q6599": {
+          "first_gold": null
+        },
+        "q6600": {
+          "first_gold": null
+        },
+        "q6601": {
+          "first_gold": null
+        },
+        "q6602": {
+          "first_gold": null
+        },
+        "q6603": {
+          "first_gold": null
+        },
+        "q6604": {
+          "first_gold": null
+        },
+        "q6605": {
+          "first_gold": null
+        },
+        "q6606": {
+          "first_gold": null
+        },
+        "q6607": {
+          "first_gold": null
+        },
+        "q6608": {
+          "first_gold": null
+        },
+        "q6609": {
+          "first_gold": null
+        },
+        "q6610": {
+          "first_gold": null
+        },
+        "q6611": {
+          "first_gold": null
+        },
+        "q6612": {
+          "first_gold": null
+        },
+        "q6613": {
+          "first_gold": null
+        },
+        "q6614": {
+          "first_gold": null
+        },
+        "q6615": {
+          "first_gold": null
+        },
+        "q6616": {
+          "first_gold": null
+        },
+        "q6617": {
+          "first_gold": null
+        },
+        "q6618": {
+          "first_gold": null
+        },
+        "q6619": {
+          "first_gold": null
+        },
+        "q6620": {
+          "first_gold": null
+        },
+        "q6621": {
+          "first_gold": null
+        },
+        "q6622": {
+          "first_gold": null
+        },
+        "q6623": {
+          "first_gold": null
+        },
+        "q6624": {
+          "first_gold": null
+        },
+        "q6625": {
+          "first_gold": null
+        },
+        "q6626": {
+          "first_gold": null
+        },
+        "q6627": {
+          "first_gold": null
+        },
+        "q6628": {
+          "first_gold": null
+        },
+        "q6629": {
+          "first_gold": null
+        },
+        "q6630": {
+          "first_gold": null
+        },
+        "q6631": {
+          "first_gold": null
+        },
+        "q6632": {
+          "first_gold": null
+        },
+        "q6633": {
+          "first_gold": null
+        },
+        "q6634": {
+          "first_gold": null
+        },
+        "q6635": {
+          "first_gold": null
+        },
+        "q6636": {
+          "first_gold": null
+        },
+        "q6637": {
+          "first_gold": null
+        },
+        "q6638": {
+          "first_gold": null
+        },
+        "q6639": {
+          "first_gold": null
+        },
+        "q6640": {
+          "first_gold": null
+        },
+        "q6641": {
+          "first_gold": null
+        },
+        "q6642": {
+          "first_gold": null
+        },
+        "q6643": {
+          "first_gold": null
+        },
+        "q6644": {
+          "first_gold": null
+        },
+        "q6645": {
+          "first_gold": null
+        },
+        "q6646": {
+          "first_gold": null
+        },
+        "q6647": {
+          "first_gold": null
+        }
+      }
+    }
+  }
+}

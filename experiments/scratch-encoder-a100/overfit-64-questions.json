@@ -1,0 +1,95 @@
+{
+  "job": "overfit",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "returncode": 0,
+  "seconds": 30.1,
+  "run": {
+    "config": {
+      "dataset": {
+        "name": "fiqa"
+      },
+      "device": "cuda",
+      "base_path": "/orig",
+      "tokenizer_name": "bert-base-uncased",
+      "train": {
+        "unit": "questions",
+        "epochs": 300,
+        "batch_size": 64,
+        "n_hard": 0,
+        "hard_pool": 10,
+        "hard_negatives_file": null,
+        "chunk_tokens": 16384,
+        "chunk_rows": 128,
+        "lr": 0.001,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.05,
+        "temperature": 0.05,
+        "normalize": true,
+        "grad_clip": 1.0,
+        "bf16": true,
+        "seed": 0,
+        "log_every": 10,
+        "query_max_len": 64,
+        "passage_max_len": 256,
+        "select": "10.ndcg",
+        "patience": 3
+      },
+      "eval": {
+        "k": [
+          1,
+          5,
+          10,
+          20
+        ],
+        "batch_size": 128
+      },
+      "overfit": 64,
+      "limit_pairs": 0,
+      "output_dir": "/tmp/out/overfit",
+      "model": {
+        "tower": "scratch",
+        "pooling_type": "cls",
+        "emb_dim": 128,
+        "n_heads": 4,
+        "n_layers": 6,
+        "feed_forward_dim": 768,
+        "dropout": 0.1
+      }
+    },
+    "n_pairs": 64,
+    "unit": "questions",
+    "history": [],
+    "selected_epoch": null,
+    "finished": true,
+    "wall_clock_seconds": 24.761723518371582,
+    "device": "cuda",
+    "git_commit": null,
+    "created_at": "2026-12-04T16:05:51.939543+00:00"
+  },
+  "meta": {
+    "tower": "scratch",
+    "model": {
+      "tower": "scratch",
+      "pooling_type": "cls",
+      "emb_dim": 128,
+      "n_heads": 4,
+      "n_layers": 6,
+      "feed_forward_dim": 768,
+      "dropout": 0.1
+    },
+    "model_name": "bert-base-uncased",
+    "pooling_type": "cls",
+    "embedding_dim": 128,
+    "query_max_len": 64,
+    "passage_max_len": 256,
+    "epochs": 300,
+    "epoch": 300,
+    "final_train_loss": 0.18475466966629028,
+    "val": null,
+    "git_commit": null,
+    "shared_tower": false,
+    "created_at": "2026-12-04T16:05:51.938173+00:00"
+  },
+  "overfit_line": "overfit: first_loss=4.316153 last_loss=0.184755 steps=300",
+  "chance_loss_ln64": 4.1588830833596715
+}
