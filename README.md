@@ -64,7 +64,7 @@ Test split, every passage in each run's corpus searched exactly, same metric cod
 
 **From-scratch encoder**
 
-To see what pretraining is worth, a DPR encoder was trained from scratch on FiQA: 6 Transformer layers, 128-d embeddings, 4 heads, random initialisation, with the same contrastive loss, in-batch negatives and BM25 hard negatives as the ModernBERT runs. Three settings were tried on a single A100.
+To evaluate the value of pretraining, we trained a DPR encoder from scratch (6 layers, 128-d embeddings, 4 heads, random initialisation) using the same contrastive loss, in-batch negatives, and BM25 hard negatives as ModernBERT on the FiQA dataset. We evaluated three settings on a single A100 GPU:
 
 | Pooling | LR | Val nDCG@10 | Test nDCG@10 | Recall@1 | Recall@10 | Recall@20 | Selected epoch |
 |---|---|---|---|---|---|---|---|
@@ -72,7 +72,6 @@ To see what pretraining is worth, a DPR encoder was trained from scratch on FiQA
 | CLS | 1e-3 | 0.0125 | 0.0112 | 0.0015 | 0.0237 | 0.0451 | 37/52 |
 | CLS | 3e-4 | 0.0019 | 0.0005 | 0.0015 | 0.0003 | 0.0010 | 1/16 |
 
-The mean-pooled model learns something: recall@20 reaches 9.4%, against under 1% for random ranking, and it was still improving when the 60-epoch cap stopped it. It also overfits. On 64 training questions the loss falls from 4.32 to 0.18 in 300 steps (chance is ln 64 = 4.16), but on the full run training loss drops to 0.46 while validation nDCG@10 stays around 0.027. With 5,500 FiQA questions and no pretraining it memorises the training pairs instead of learning to match questions to passages. At 0.037 test nDCG@10 it is far below TF-IDF (0.123) and every ModernBERT DPR variant (0.36 to 0.38). CLS pooling at lr 3e-4 never left the random-guess loss, and early stopping ended it at epoch 16.
 
 ## Weights and logs
 | Model | Repository |
