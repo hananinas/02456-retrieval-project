@@ -69,7 +69,7 @@ Test split, every passage in each run's corpus searched exactly, same metric cod
 | FiQA, ModernBERT-base (A100) | [hananinas/02456-dpr-fiqa-modernbert-a100](https://huggingface.co/hananinas/02456-dpr-fiqa-modernbert-a100) |
 | SQuAD, ModernBERT-base | [hananinas/02456-dpr-squad-modernbert](https://huggingface.co/hananinas/02456-dpr-squad-modernbert) |
 
-Logs and metrics for every run are committed under [`experiments/`](experiments).
+Metrics and results for every run are committed under [`experiments/`](experiments).
 
 ## Reproducing results
 ```bash
@@ -100,7 +100,7 @@ python main.py retriever=dpr retriever.checkpoint_dir=out/full/hf_mean device=cu
 ## Repository structure
 ```
 config/                 Hydra configs: experiments, datasets, retrievers and encoders
-experiments/            committed logs and metrics of every run
+experiments/            committed metrics and results of every run
 src/
 ├── data_utils/         dataset download, corpus build, query and document classes
 ├── retrievers/         TF-IDF, BM25 and DPR retrievers; encoders and pooling in models/

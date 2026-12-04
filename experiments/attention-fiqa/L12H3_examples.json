@@ -1,0 +1,235 @@
+{
+  "generated_at_utc": "2026-12-04T10:45:24.639479+00:00",
+  "command": "/home/hanan/venvs/retrieval/bin/python experiments/reproducibility-20261204/attention_generate.py --checkpoint /home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean --base-model-snapshot /home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/snapshots/8949b909ec900327062f0ebf497f51aef5e6f0c8 --out-dir experiments/reproducibility-20261204/attention --threads 4",
+  "cwd": "/home/hanan/.cache/dpr-paper-strengthen/repo",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "threads": 4,
+  "checkpoint": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean",
+  "weights": {
+    "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/query_encoder.pt",
+    "sha256": "9592dea966be87862e2d364cc69fae8c66312c6beacd763f12c8baaf2fb398fe",
+    "bytes": 596114978
+  },
+  "document_weights_source": "query_encoder.pt: load_towers returns the identical shared query/document object",
+  "loaded_document_state_exact_tensor_comparison": true,
+  "model_name": "answerdotai/ModernBERT-base",
+  "base_config_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+  "base_config": {
+    "path": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/snapshots/8949b909ec900327062f0ebf497f51aef5e6f0c8/config.json",
+    "sha256": "1609d59e627c33eaed524b4f01e546d42e84190a079a5a5ded84b212c41c324f",
+    "bytes": 1193
+  },
+  "tokenizer_source": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer",
+  "tokenizer_files": [
+    {
+      "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer/special_tokens_map.json",
+      "sha256": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049",
+      "bytes": 694
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer/tokenizer.json",
+      "sha256": "82d1ca5ef2019321c91a01b78653345e6fe8ef25a38b7d83f7857c380649c7cf",
+      "bytes": 3583325
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer/tokenizer_config.json",
+      "sha256": "c16f1b07f93d05be753ec0acf8cb511d895a8bdb09669f6b156df81e3f96c2eb",
+      "bytes": 20836
+    }
+  ],
+  "tokenizer_class": "TokenizersBackend",
+  "historical_revision_limit": "Saved training metadata does not pin the original pretrained/tokenizer hub revision; this run records exact local tokenizer bytes and verifies the supplied base-config revision. Fine-tuned weights are authenticated independently.",
+  "training_dataset": "fiqa",
+  "training_seed": 0,
+  "selected_epoch": 4,
+  "training_gpu_evidence": {
+    "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/fiqa-modernbert-a100/logs/gpu.txt",
+    "sha256": "36aab177ef809836879e129062c2438ffc7c5e0a42074247cf606dfcdfe45ff0",
+    "bytes": 133
+  },
+  "inputs": [
+    {
+      "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/meta.json",
+      "sha256": "38b287dd4240956ada888ec2111f28970b44c4967b8b25cfa6ae6baa70707ca2",
+      "bytes": 1098
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/run.json",
+      "sha256": "9512a800764cbe2fa89e9f308490e7d83d325d7cc31749e3d3bd9109e72044da",
+      "bytes": 7949
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/plot_attention.py",
+      "sha256": "7350841ce27ea1518dca242bf75634c100cf64ff6c8031c489e77e617332a3e6",
+      "bytes": 7537
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/reproducibility-20261204/attention_generate.py",
+      "sha256": "e51829bd2aa835e264380bcafa803bd062fcffe314cb5d468545a8cd742cf17d",
+      "bytes": 11115
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/training/build.py",
+      "sha256": "69811e6098f255ae53387c5d69cbb827be225f10b8453bd07e90a46def3a3345",
+      "bytes": 3449
+    },
+    {
+      "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/models/hf_encoder.py",
+      "sha256": "0040fb1091979ca97951d861c8048534432ade7689e663890fc8427ad0c4dca9",
+      "bytes": 2319
+    }
+  ],
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "numpy": "2.5.5",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "python": "3.14.7 (main, Aug 10 2026, 00:00:00) [GCC 15.3.1 20260722 (Red Hat 15.3.1-1)]",
+  "platform": "Linux-7.2.5-100.fc43.x86_64-x86_64-with-glibc2.42",
+  "load_and_state_check_seconds": 1.8501336299814284,
+  "forward_seconds": {
+    "trophy": 0.08663084264844656,
+    "animal": 0.042154766619205475,
+    "rain": 0.050127438735216856,
+    "bee": 0.07205849140882492
+  },
+  "plot_settings": {
+    "special_tokens": "preserved; no renormalization",
+    "threshold_inclusive": 0.05,
+    "width_scale": 8.0,
+    "max_len": 128,
+    "dpi": 200,
+    "layer_indexing": "1-based",
+    "head_indexing": "0-based",
+    "edge_direction": "left=attended-to token; right=token being encoded"
+  },
+  "scope": "New composites; not reproductions or provenance claims for historical PNGs",
+  "attention_arrays": {
+    "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/reproducibility-20261204/attention/attention_arrays.npz",
+    "sha256": "5e76fac5fc2b6abc52d43f739112f88a84f879479ce185afba39c54ff29210d1",
+    "bytes": 4102820
+  },
+  "inference_total_seconds": 4.170269654132426,
+  "render_command": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/reproducibility-20261204/.runtime-attention/bin/python experiments/reproducibility-20261204/attention_generate.py --render-only --out-dir experiments/reproducibility-20261204/attention",
+  "render_python": "3.13.15 (main, Aug 14 2026, 15:34:59) [Clang 22.1.3 ]",
+  "render_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "sentence": "trophy",
+      "text": "The trophy didn't fit into the brown suitcase because it was too big.",
+      "layer_1_based": 12,
+      "head_0_based": 3,
+      "tokens": [
+        "[CLS]",
+        "The",
+        "trophy",
+        "didn",
+        "'t",
+        "fit",
+        "into",
+        "the",
+        "brown",
+        "suitcase",
+        "because",
+        "it",
+        "was",
+        "too",
+        "big",
+        ".",
+        "[SEP]"
+      ],
+      "special_mask": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "attention_shape": [
+        22,
+        12,
+        17,
+        17
+      ],
+      "matrix_sha256": "fec1ec515b041dd64065e36051af073d698a617bc28b8542fa66f51abaf9f5ee",
+      "visible_edges": 88
+    },
+    {
+      "sentence": "animal",
+      "text": "The animal didn't cross the street because it was too tired.",
+      "layer_1_based": 12,
+      "head_0_based": 3,
+      "tokens": [
+        "[CLS]",
+        "The",
+        "animal",
+        "didn",
+        "'t",
+        "cross",
+        "the",
+        "street",
+        "because",
+        "it",
+        "was",
+        "too",
+        "tired",
+        ".",
+        "[SEP]"
+      ],
+      "special_mask": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "attention_shape": [
+        22,
+        12,
+        15,
+        15
+      ],
+      "matrix_sha256": "af66127f7259a0d26352b97fc462515f632841b5ea868cf8fbfe8708cc6b714b",
+      "visible_edges": 80
+    }
+  ],
+  "output": {
+    "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/reproducibility-20261204/attention/L12H3_examples.png",
+    "sha256": "36a6fb607c5133248f5224f708bdfda1d0d086f2249f21a48a50f4dab74d1135",
+    "bytes": 828150
+  },
+  "dimensions_px": [
+    2000,
+    1176
+  ],
+  "composition_and_save_seconds": 0.2632732870988548
+}

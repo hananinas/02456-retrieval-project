@@ -1,0 +1,1899 @@
+{
+  "schema_version": 2,
+  "units": "fractions, not percentage points",
+  "metric_definition": "Original R@k=sum(top k)/min(k,n_gold): R@1 is hit rate; R@10 is fraction of all gold only when n_gold<=10. P@k=sum(top k)/k uses fixed denominator, including P@1 and P@10. MRR/nDCG unchanged.",
+  "uncertainty": {
+    "kind": "paired fixed-checkpoint question bootstrap; NOT training uncertainty",
+    "resamples": 10000,
+    "seed": 0,
+    "interval": "95% percentile, linear quantile",
+    "sampling": "n questions with replacement; shared indices for both systems and all metrics"
+  },
+  "overlap_definition": "max over ALL gold passages of distinct query-token coverage; TFIDF.PreprocessText; empty query=0",
+  "binning": {
+    "count": 5,
+    "order": "ascending overlap, then query_id lexicographic",
+    "ties": "split deterministically by query ID, not jittered; equal counts differ by at most one; earlier bins receive remainder"
+  },
+  "interpretation": "Post-hoc observational association, not causal evidence. No tuning on these strata. Conditional on the fixed test set/corpus/checkpoint; not topic-cluster uncertainty.",
+  "datasets": {
+    "fiqa": {
+      "status": "executed",
+      "n_queries": 648,
+      "split": "test",
+      "metrics": {
+        "dpr": {
+          "r@1": 0.3287037037037037,
+          "r@10": 0.45458798745835793,
+          "mrr@10": 0.427044140701548,
+          "ndcg@10": 0.369978418236812,
+          "p@1": 0.3287037037037037,
+          "p@10": 0.11126543209876577
+        },
+        "bm25": {
+          "r@1": 0.2623456790123457,
+          "r@10": 0.3431259798157948,
+          "mrr@10": 0.34642489711934144,
+          "ndcg@10": 0.27902419483760627,
+          "p@1": 0.2623456790123457,
+          "p@10": 0.07654320987654362
+        }
+      },
+      "paired_bootstrap": {
+        "r@1": {
+          "delta": 0.06635802469135803,
+          "ci95_percentile": [
+            0.026234567901234566,
+            0.10648148148148148
+          ]
+        },
+        "r@10": {
+          "delta": 0.1114620076425632,
+          "ci95_percentile": [
+            0.07783007544581619,
+            0.14453792499510096
+          ]
+        },
+        "mrr@10": {
+          "delta": 0.08061924358220654,
+          "ci95_percentile": [
+            0.04680097797864002,
+            0.11523172643543017
+          ]
+        },
+        "ndcg@10": {
+          "delta": 0.0909542233992057,
+          "ci95_percentile": [
+            0.06298184664318301,
+            0.11881413982524872
+          ]
+        },
+        "p@1": {
+          "delta": 0.06635802469135803,
+          "ci95_percentile": [
+            0.026234567901234566,
+            0.10648148148148148
+          ]
+        },
+        "p@10": {
+          "delta": 0.034722222222222224,
+          "ci95_percentile": [
+            0.02716049382716049,
+            0.04243827160493831
+          ]
+        }
+      },
+      "overlap_distribution": {
+        "min": 0.0,
+        "p10": 0.3333333333333333,
+        "p25": 0.5,
+        "median": 0.6153846153846154,
+        "p75": 0.75,
+        "p90": 0.8333333333333334,
+        "max": 1.0,
+        "mean": 0.6046682350671426,
+        "zero_count": 4,
+        "one_count": 19
+      },
+      "gold_count_distribution": {
+        "min": 1.0,
+        "p10": 1.0,
+        "p25": 1.0,
+        "median": 2.0,
+        "p75": 3.0,
+        "p90": 5.0,
+        "max": 15.0,
+        "mean": 2.632716049382716,
+        "zero_count": 0,
+        "one_count": 220
+      },
+      "empty_lexical_queries": 0,
+      "overlap_bins": [
+        {
+          "bin": 1,
+          "n": 130,
+          "overlap": {
+            "min": 0.0,
+            "p10": 0.1803030303030303,
+            "p25": 0.2857142857142857,
+            "median": 0.3333333333333333,
+            "p75": 0.4,
+            "p90": 0.417857142857143,
+            "max": 0.4444444444444444,
+            "mean": 0.3158359087857182,
+            "zero_count": 4,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.17692307692307693,
+            "r@10": 0.30820512820512824,
+            "mrr@10": 0.23787851037851038,
+            "ndcg@10": 0.22743355256269196,
+            "p@1": 0.17692307692307693,
+            "p@10": 0.04999999999999998
+          },
+          "bm25": {
+            "r@1": 0.038461538461538464,
+            "r@10": 0.08782051282051281,
+            "mrr@10": 0.05334249084249084,
+            "ndcg@10": 0.05452129515204065,
+            "p@1": 0.038461538461538464,
+            "p@10": 0.01076923076923077
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": 0.13846153846153847,
+            "r@10": 0.22038461538461543,
+            "mrr@10": 0.18453601953601953,
+            "ndcg@10": 0.1729122574106513,
+            "p@1": 0.13846153846153847,
+            "p@10": 0.03923076923076921
+          }
+        },
+        {
+          "bin": 2,
+          "n": 130,
+          "overlap": {
+            "min": 0.4444444444444444,
+            "p10": 0.4608391608391609,
+            "p25": 0.5,
+            "median": 0.5,
+            "p75": 0.5384615384615384,
+            "p90": 0.5555555555555556,
+            "max": 0.5714285714285714,
+            "mean": 0.5088160823590687,
+            "zero_count": 0,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.2923076923076923,
+            "r@10": 0.47577533577533576,
+            "mrr@10": 0.3783669108669109,
+            "ndcg@10": 0.35732556417564554,
+            "p@1": 0.2923076923076923,
+            "p@10": 0.09384615384615375
+          },
+          "bm25": {
+            "r@1": 0.19230769230769232,
+            "r@10": 0.32514652014652,
+            "mrr@10": 0.26258241758241757,
+            "ndcg@10": 0.23785456602339192,
+            "p@1": 0.19230769230769232,
+            "p@10": 0.05615384615384613
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": 0.1,
+            "r@10": 0.15062881562881575,
+            "mrr@10": 0.1157844932844933,
+            "ndcg@10": 0.11947099815225362,
+            "p@1": 0.1,
+            "p@10": 0.037692307692307615
+          }
+        },
+        {
+          "bin": 3,
+          "n": 130,
+          "overlap": {
+            "min": 0.5714285714285714,
+            "p10": 0.5833333333333334,
+            "p25": 0.6,
+            "median": 0.6172161172161172,
+            "p75": 0.6460084033613446,
+            "p90": 0.6666666666666666,
+            "max": 0.6666666666666666,
+            "mean": 0.6215225572501115,
+            "zero_count": 0,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.3384615384615385,
+            "r@10": 0.5000457875457877,
+            "mrr@10": 0.4562912087912089,
+            "ndcg@10": 0.40282278533711513,
+            "p@1": 0.3384615384615385,
+            "p@10": 0.12538461538461532
+          },
+          "bm25": {
+            "r@1": 0.24615384615384617,
+            "r@10": 0.37302197802197806,
+            "mrr@10": 0.34965201465201456,
+            "ndcg@10": 0.2925912260877281,
+            "p@1": 0.24615384615384617,
+            "p@10": 0.08076923076923066
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": 0.09230769230769231,
+            "r@10": 0.1270238095238096,
+            "mrr@10": 0.10663919413919432,
+            "ndcg@10": 0.11023155924938705,
+            "p@1": 0.09230769230769231,
+            "p@10": 0.044615384615384654
+          }
+        },
+        {
+          "bin": 4,
+          "n": 129,
+          "overlap": {
+            "min": 0.6666666666666666,
+            "p10": 0.6666666666666666,
+            "p25": 0.6923076923076923,
+            "median": 0.7222222222222222,
+            "p75": 0.75,
+            "p90": 0.7692307692307693,
+            "max": 0.7777777777777778,
+            "mean": 0.7192488611606259,
+            "zero_count": 0,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.32558139534883723,
+            "r@10": 0.47088409007013654,
+            "mrr@10": 0.4512889134982159,
+            "ndcg@10": 0.38923938283534326,
+            "p@1": 0.32558139534883723,
+            "p@10": 0.12790697674418597
+          },
+          "bm25": {
+            "r@1": 0.27906976744186046,
+            "r@10": 0.392561830933924,
+            "mrr@10": 0.3927371723883352,
+            "ndcg@10": 0.3175135129446294,
+            "p@1": 0.27906976744186046,
+            "p@10": 0.0922480620155038
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": 0.04651162790697677,
+            "r@10": 0.07832225913621255,
+            "mrr@10": 0.058551741109880706,
+            "ndcg@10": 0.07172586989071389,
+            "p@1": 0.04651162790697677,
+            "p@10": 0.03565891472868217
+          }
+        },
+        {
+          "bin": 5,
+          "n": 129,
+          "overlap": {
+            "min": 0.7777777777777778,
+            "p10": 0.7841269841269841,
+            "p25": 0.8,
+            "median": 0.8333333333333334,
+            "p75": 0.9,
+            "p90": 1.0,
+            "max": 1.0,
+            "mean": 0.8607691623445801,
+            "zero_count": 0,
+            "one_count": 19
+          },
+          "dpr": {
+            "r@1": 0.5116279069767442,
+            "r@10": 0.5186477174849268,
+            "mrr@10": 0.6130121816168328,
+            "ndcg@10": 0.47401928187508585,
+            "p@1": 0.5116279069767442,
+            "p@10": 0.1596899224806201
+          },
+          "bm25": {
+            "r@1": 0.5581395348837209,
+            "r@10": 0.5389657930355605,
+            "mrr@10": 0.6767072720561094,
+            "ndcg@10": 0.49459468016047137,
+            "p@1": 0.5581395348837209,
+            "p@10": 0.1434108527131782
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": -0.046511627906976716,
+            "r@10": -0.020318075550633696,
+            "mrr@10": -0.06369509043927657,
+            "ndcg@10": -0.020575398285385516,
+            "p@1": -0.046511627906976716,
+            "p@10": 0.016279069767441923
+          }
+        }
+      ],
+      "historical_test_verification": {
+        "dpr": {
+          "file": {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/fiqa-modernbert-a100/metrics/eval.csv",
+            "bytes": 1012,
+            "sha256": "d16132fce4d38134acdd6d4ee40651e659c762bf26edca7e27165729d08fd1b9"
+          },
+          "method": "dpr-a100",
+          "split": "test",
+          "historical_n_queries": 648,
+          "historical_n_passages": 17071,
+          "n_queries_match": true,
+          "parameters": {
+            "k1": "",
+            "b": ""
+          },
+          "metrics": {
+            "r@1": {
+              "observed": 0.3287037037037037,
+              "historical": 0.3317901234567901,
+              "difference": -0.003086419753086378,
+              "matches_at_1e-10": false
+            },
+            "r@10": {
+              "observed": 0.45458798745835793,
+              "historical": 0.4543160885753479,
+              "difference": 0.0002718988830100466,
+              "matches_at_1e-10": false
+            },
+            "mrr@10": {
+              "observed": 0.427044140701548,
+              "historical": 0.42896825396825383,
+              "difference": -0.0019241132667058292,
+              "matches_at_1e-10": false
+            },
+            "ndcg@10": {
+              "observed": 0.369978418236812,
+              "historical": 0.3704104299106855,
+              "difference": -0.00043201167387352246,
+              "matches_at_1e-10": false
+            }
+          },
+          "all_metrics_match": false
+        },
+        "bm25": {
+          "file": {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/fiqa-baselines/metrics/test.csv",
+            "bytes": 2218,
+            "sha256": "44c4025e0796e0e095906f69e306533818bddaf1fa53f0236bf1d2160c1b1eb6"
+          },
+          "method": "bm25-tuned",
+          "split": "test",
+          "historical_n_queries": 648,
+          "historical_n_passages": 17071,
+          "n_queries_match": true,
+          "parameters": {
+            "k1": "0.9",
+            "b": "0.75"
+          },
+          "metrics": {
+            "r@1": {
+              "observed": 0.2623456790123457,
+              "historical": 0.2623456790123457,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            },
+            "r@10": {
+              "observed": 0.3431259798157948,
+              "historical": 0.3431259798157948,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            },
+            "mrr@10": {
+              "observed": 0.34642489711934144,
+              "historical": 0.3464524544385655,
+              "difference": -2.7557319224047472e-05,
+              "matches_at_1e-10": false
+            },
+            "ndcg@10": {
+              "observed": 0.27902419483760627,
+              "historical": 0.2790172147932084,
+              "difference": 6.980044397864038e-06,
+              "matches_at_1e-10": false
+            }
+          },
+          "all_metrics_match": false
+        }
+      },
+      "training_seed_spread": {
+        "source": {
+          "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/pooling-multiseed-20261201/results.csv",
+          "bytes": 1258,
+          "sha256": "0cc9a0303167b93fc8444ab92867c331449fb3c8fe7d7cafb29a01cb108331a5"
+        },
+        "kind": "cached historical training-seed spread; not query CI; CSV values rounded to six decimals",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "metrics": {
+          "r@1": {
+            "values": [
+              0.33179,
+              0.342593,
+              0.354938
+            ],
+            "mean": 0.343107,
+            "sample_sd": 0.011582556842079386,
+            "min": 0.33179,
+            "max": 0.354938
+          },
+          "r@10": {
+            "values": [
+              0.454316,
+              0.467314,
+              0.453864
+            ],
+            "mean": 0.458498,
+            "sample_sd": 0.007638224139156963,
+            "min": 0.453864,
+            "max": 0.467314
+          },
+          "mrr@10": {
+            "values": [
+              0.428968,
+              0.438422,
+              0.444566
+            ],
+            "mean": 0.43731866666666663,
+            "sample_sd": 0.00785731565697429,
+            "min": 0.428968,
+            "max": 0.444566
+          },
+          "ndcg@10": {
+            "values": [
+              0.37041,
+              0.376849,
+              0.375072
+            ],
+            "mean": 0.3741103333333333,
+            "sample_sd": 0.0033254747530741015,
+            "min": 0.37041,
+            "max": 0.376849
+          }
+        }
+      },
+      "original_analysis_preserved": {
+        "n_queries": true,
+        "split": true,
+        "metrics": true,
+        "paired_bootstrap": true,
+        "overlap_distribution": true,
+        "gold_count_distribution": true,
+        "empty_lexical_queries": true,
+        "overlap_bins": true,
+        "historical_test_verification": true,
+        "training_seed_spread": true
+      },
+      "n_queries_with_more_than_ten_golds": 6,
+      "corpus": {
+        "analyzed_recovered_passages": 17110,
+        "historical_passages": 17071,
+        "exact_historical_reproduction": false
+      },
+      "extraction_provenance": {
+        "schema_version": 1,
+        "dataset": "fiqa",
+        "status": "complete",
+        "command": "/home/hanan/venvs/retrieval/bin/python experiments/query-analysis-20261204/recover_fiqa.py --data-dir /home/hanan/Documents/repo/02456-retrieval-project/retrieval_data --checkpoint /home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean --historical-evaluation /home/hanan/.cache/dpr-fiqa-a100/artifacts/evaluation.json --recovered-evaluation /home/hanan/.cache/dpr-fiqa-compare/p1-evaluation.json --base-model-snapshot /home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/snapshots/8949b909ec900327062f0ebf497f51aef5e6f0c8 --batch-size 8 --device cuda",
+        "working_directory": "/home/hanan/.cache/dpr-paper-strengthen/repo",
+        "canceled_attempt_started_utc": "2026-12-04T10:32:55Z",
+        "environment": {
+          "python": "3.14.7 (main, Aug 10 2026, 00:00:00) [GCC 15.3.1 20260722 (Red Hat 15.3.1-1)]",
+          "platform": "Linux-7.2.5-100.fc43.x86_64-x86_64-with-glibc2.42",
+          "offline": true,
+          "torch": "2.15.0",
+          "transformers": "5.23.0",
+          "datasets": "5.2.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "omegaconf": "2.3.1",
+          "cuda": "13.2",
+          "cudnn": 92600,
+          "gpu_before_canceled_attempt": {
+            "returncode": 0,
+            "summary": "NVIDIA RTX A3000 Laptop GPU, 126 MiB, 0 %",
+            "stderr": ""
+          },
+          "torch_num_threads": 4
+        },
+        "errors": [],
+        "limitations": [
+          "Current local inference on the recovered corpus, not recovery of complete original A100 rankings.",
+          "Original training/evaluation used 17071 passages; available recovered corpus has 17110 passages. Historical byte identity is unproven.",
+          "Original dataset/model revisions were not pinned. A100 training seed0 epoch4 checkpoint is unchanged; current GPU/library/batch differences can change rankings.",
+          "Historical first_gold and top3 cannot identify multi-gold relevance through rank20; no such reconstruction is used."
+        ],
+        "methods": {
+          "dpr": {
+            "source": "current_local_inference",
+            "training": "A100-SXM4-40GB",
+            "selected_epoch": 4,
+            "training_seed": 0,
+            "batch_size": 8,
+            "precision": "bf16 autocast; normalized float32 vectors and float32 inner-product scores",
+            "search": "exact inner product, one query at a time; torch.topk20; no query-by-entire-corpus score matrix",
+            "query_max_len": 64,
+            "passage_max_len": 512,
+            "shared_tower": true,
+            "architecture_initialization": "load_towers from cached pretrained base, then strict checkpoint state_dict"
+          },
+          "bm25": {
+            "source": "current_local_inference",
+            "k1": 0.9,
+            "b": 0.75,
+            "implementation": "src.retrievers.bm25.BM25.Lookup",
+            "query_batch_size": 8
+          },
+          "overlap": "Maximum over ALL gold passages of distinct query-token intersection / distinct query-token count; TFIDF.PreprocessText unicode alphanumeric lowercase; empty query=0"
+        },
+        "dataset_files": [
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/dataset_dict.json",
+            "sha256": "1239dbd4ca38311b03319b672c05a6fdaacc884b0034eed047659406c62eedd4",
+            "bytes": 43
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/relevant_ids.json",
+            "sha256": "a1fa5483dcbc8fa6550768372545bba6aa6eeb8631c1a23bbc1984f94bc9427f",
+            "bytes": 266228
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/test/data-00000-of-00001.arrow",
+            "sha256": "03aeaf9d3f05be8ed3582225069427565726d393b399bbfd03238c6dc28de5cf",
+            "bytes": 1857648
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/test/dataset_info.json",
+            "sha256": "d3dfe1ea6eeb5769a126c18ad17682223386dd58327fed2ff6dd658353f6167b",
+            "bytes": 1171
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/test/state.json",
+            "sha256": "db82c7ad285d7ddb9442d7ebb4b3f626bb135b13a4d90d41bb42ee373302c5d5",
+            "bytes": 249
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/train/data-00000-of-00001.arrow",
+            "sha256": "4343160bd20cebe856ce837fceb571d456c2d875c816aa1575ffefd852f8b089",
+            "bytes": 15249088
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/train/dataset_info.json",
+            "sha256": "d3dfe1ea6eeb5769a126c18ad17682223386dd58327fed2ff6dd658353f6167b",
+            "bytes": 1171
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/train/state.json",
+            "sha256": "b2ee4436289690d884140fe4e81b74931686dafeb30ecd80e3d0b598401b0311",
+            "bytes": 250
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/validation/data-00000-of-00001.arrow",
+            "sha256": "4b715213316201a708dbffd46bed70ffc53c14078988d0630469e41e704a7003",
+            "bytes": 1377696
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/validation/dataset_info.json",
+            "sha256": "d3dfe1ea6eeb5769a126c18ad17682223386dd58327fed2ff6dd658353f6167b",
+            "bytes": 1171
+          },
+          {
+            "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/fiqa/validation/state.json",
+            "sha256": "ef788e97574d2cc1656918d9442c3015e2e6de071e51fe142aea24357ac7a8ce",
+            "bytes": 255
+          }
+        ],
+        "checkpoint_files": [
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/README.md",
+            "sha256": "6f3409ba858fe400201235f420595e74185a32a17adf0f2728ac2e7c89425ea2",
+            "bytes": 4819
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/meta.json",
+            "sha256": "38b287dd4240956ada888ec2111f28970b44c4967b8b25cfa6ae6baa70707ca2",
+            "bytes": 1098
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/query_encoder.pt",
+            "sha256": "9592dea966be87862e2d364cc69fae8c66312c6beacd763f12c8baaf2fb398fe",
+            "bytes": 596114978
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/run.json",
+            "sha256": "9512a800764cbe2fa89e9f308490e7d83d325d7cc31749e3d3bd9109e72044da",
+            "bytes": 7949
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer/special_tokens_map.json",
+            "sha256": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049",
+            "bytes": 694
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer/tokenizer.json",
+            "sha256": "82d1ca5ef2019321c91a01b78653345e6fe8ef25a38b7d83f7857c380649c7cf",
+            "bytes": 3583325
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-hf-a100/fiqa/hf_mean/tokenizer/tokenizer_config.json",
+            "sha256": "c16f1b07f93d05be753ec0acf8cb511d895a8bdb09669f6b156df81e3f96c2eb",
+            "bytes": 20836
+          }
+        ],
+        "base_model_files": [
+          {
+            "path": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/blobs/42dbe7f4826f9479e2f2965806dd206d07a57495",
+            "sha256": "1609d59e627c33eaed524b4f01e546d42e84190a079a5a5ded84b212c41c324f",
+            "bytes": 1193
+          },
+          {
+            "path": "/home/hanan/.cache/huggingface/hub/blobs/52/52074fe98eef697fbd728eb3628e1bbf5b4d79223a96a23f9179af1e457baeb9",
+            "sha256": "340ac08b74eef0d7bdec2d7981a6a3d4249bf0e6aab60634b72ad02c2b8023a9",
+            "bytes": 598635032
+          },
+          {
+            "path": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/blobs/6bf65ea14185a88eef7e24b41c86a953a58dcbad",
+            "sha256": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049",
+            "bytes": 694
+          },
+          {
+            "path": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/blobs/de3f3e316b66f3885df49ab2c0fff3e477ff1680",
+            "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+            "bytes": 2132967
+          },
+          {
+            "path": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/blobs/d78aa50c890c167d8700301e5580164466e51fa5",
+            "sha256": "3cd2017ff46d0a527e5d39cae39272eccfa1f19bb9f89b05d166aab2e38354e2",
+            "bytes": 20810
+          }
+        ],
+        "checkpoint_identity": {
+          "validated": true,
+          "pooling": "mean",
+          "training_seed": 0,
+          "selected_epoch": 4,
+          "resolved_base_config": {
+            "path": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/blobs/42dbe7f4826f9479e2f2965806dd206d07a57495",
+            "sha256": "1609d59e627c33eaed524b4f01e546d42e84190a079a5a5ded84b212c41c324f",
+            "bytes": 1193
+          },
+          "resolved_base_snapshot": "/home/hanan/.cache/huggingface/hub/models--answerdotai--ModernBERT-base/snapshots/8949b909ec900327062f0ebf497f51aef5e6f0c8",
+          "training_gpu_evidence": {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/fiqa-modernbert-a100/logs/gpu.txt",
+            "sha256": "36aab177ef809836879e129062c2438ffc7c5e0a42074247cf606dfcdfe45ff0",
+            "bytes": 133
+          }
+        },
+        "source_files_final": [
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/recover_fiqa.py",
+            "sha256": "44170a144aceef1c89bb44575634cc9d91f20930655cb9d5e9f4f050b54d8862",
+            "bytes": 16106
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/corpus.py",
+            "sha256": "09f19a125f014560a3ea951ad363db13509ce98605da8090f520605e707b75b1",
+            "bytes": 4561
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/query.py",
+            "sha256": "41231da5cf79fe0bb33630a992f970bdfbd77dc6bef7a3905625ac5a7052fc97",
+            "bytes": 572
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/document.py",
+            "sha256": "2e860d2d29b780f9a5c4430cd16747bd151da18727d148a6f625aa8a1ec984de",
+            "bytes": 257
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/dataset.py",
+            "sha256": "d35052788dd18e255f8a588ad36d949eee42a62c5b35830ea3cd5720b67381f8",
+            "bytes": 516
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/dpr.py",
+            "sha256": "62015a2f59553194d510d547e82dffeb484cc04626956321961a59a0d1cc4be7",
+            "bytes": 3467
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/tf_idf.py",
+            "sha256": "984e724d259ce9e57fa90acaff43308eed87c7c53997c36ec49c5019d365a4bf",
+            "bytes": 5764
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/bm25.py",
+            "sha256": "13459eb9c48c3b0ebdec4b41c2665f99a6aaeb1a85f2b577609b05464742d6bb",
+            "bytes": 2829
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/base_retriever.py",
+            "sha256": "2cfdadcdea839c27fdcb9f9c3cbe2c55ca6af67fef9d9ad95e7d72d5e30bda67",
+            "bytes": 1835
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/training/build.py",
+            "sha256": "69811e6098f255ae53387c5d69cbb827be225f10b8453bd07e90a46def3a3345",
+            "bytes": 3449
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/models/hf_encoder.py",
+            "sha256": "0040fb1091979ca97951d861c8048534432ade7689e663890fc8427ad0c4dca9",
+            "bytes": 2319
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/models/pooling.py",
+            "sha256": "9ea5439031f2501ebb40a26204dfe66a88dd03b6c16a65a3d8a163b7c3ca0570",
+            "bytes": 1166
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/evaluation/metrics.py",
+            "sha256": "6038aa8882e6f1fe247067cd84cb35404e81ad669427385a4dbecd8ff8a4bd0e",
+            "bytes": 2179
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/analysis.py",
+            "sha256": "80558818e8f2d35e8f4850ad2e517b2d927873ea550371ef716587cf34eeaa45",
+            "bytes": 13929
+          }
+        ],
+        "historical_evaluations": [
+          {
+            "path": "/home/hanan/.cache/dpr-fiqa-a100/artifacts/evaluation.json",
+            "sha256": "bdf04685ca7dfbd61a3c30df4627649b781692ce07c5f3912edbc81f2198b664",
+            "bytes": 202608
+          },
+          {
+            "path": "/home/hanan/.cache/dpr-fiqa-compare/p1-evaluation.json",
+            "sha256": "540964b345b84cfe27c8cd7c16dc1c114deed2ccd59fdb00d95dd641f8cc73f3",
+            "bytes": 202639
+          }
+        ],
+        "corpus": {
+          "passages": 17110,
+          "train_questions": 5500,
+          "validation_questions": 500,
+          "test_questions": 648,
+          "original_a100_passages": 17071,
+          "document_order": "Corpus.all_documents: first appearance in train, validation, test",
+          "document_id_order_sha256": "5b566b8ddef703b692ed62497b93c88404b435768414f68f58abab179c0f5472",
+          "single_gold_test_queries": 220,
+          "multi_gold_test_queries": 428
+        },
+        "execution_started_utc": null,
+        "execution_finished_utc": "2026-12-04T10:32:07Z",
+        "completed_command_wall_seconds": 122.97,
+        "execution_notes": [
+          "First full command completed successfully with exit0; fiqa-inputs.jsonl is its unchanged output. Its initial stdout/provenance were overwritten by a second attempted run before cancellation; unavailable stage timings and original start timestamp are not reconstructed.",
+          "Second run was canceled after passage encoding began, per instruction not to repeat inference merely to validate metadata checks. Dataset, checkpoint and environment hashes below were recaptured before that cancellation.",
+          "Final source differs from inference source only by stricter metadata/snapshot identity checks and source-finish hashing. Final validate_identity was separately exercised on real metadata; wrong pooling, seed and snapshot were rejected.",
+          "Original analysis.py whole-file hash from the completed run is unavailable; parent confirmed intervening edits did not alter lexical_overlap or metrics. Final analysis source hash is retained."
+        ],
+        "inference_script": {
+          "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/recover_fiqa.py",
+          "sha256": "d3a1a069d440976c1cf5556e877da239b54067789b7134161382083cfbb5e126",
+          "bytes": 14110,
+          "hash_recovery": "Reversed precisely the recorded final edit in memory; recovered length matches original write14110 bytes."
+        },
+        "original_corpus_search": {
+          "result": "No original17071 corpus or complete embeddings found in bounded local search.",
+          "roots": [
+            "/home/hanan/.cache/dpr-clean",
+            "/home/hanan/.cache/dpr-e1063a6",
+            "/home/hanan/.cache/dpr-fiqa-a100",
+            "/home/hanan/.cache/dpr-fiqa-compare",
+            "/home/hanan/.cache/dpr-hf-a100",
+            "/home/hanan/.cache/dpr-modal-a100"
+          ],
+          "max_depth": 5
+        },
+        "historical_comparison": {
+          "first_gold_mismatch_count": 70,
+          "first_gold_mismatches": [
+            {
+              "query_id": "q6002",
+              "historical_first_gold": 15,
+              "local_first_gold": 17
+            },
+            {
+              "query_id": "q6005",
+              "historical_first_gold": 14,
+              "local_first_gold": 18
+            },
+            {
+              "query_id": "q6006",
+              "historical_first_gold": 18,
+              "local_first_gold": 19
+            },
+            {
+              "query_id": "q6013",
+              "historical_first_gold": 20,
+              "local_first_gold": null
+            },
+            {
+              "query_id": "q6023",
+              "historical_first_gold": 16,
+              "local_first_gold": 17
+            },
+            {
+              "query_id": "q6029",
+              "historical_first_gold": 4,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6037",
+              "historical_first_gold": 6,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6041",
+              "historical_first_gold": 6,
+              "local_first_gold": 7
+            },
+            {
+              "query_id": "q6042",
+              "historical_first_gold": 3,
+              "local_first_gold": 2
+            },
+            {
+              "query_id": "q6044",
+              "historical_first_gold": 2,
+              "local_first_gold": 3
+            },
+            {
+              "query_id": "q6055",
+              "historical_first_gold": 20,
+              "local_first_gold": null
+            },
+            {
+              "query_id": "q6075",
+              "historical_first_gold": 2,
+              "local_first_gold": 3
+            },
+            {
+              "query_id": "q6080",
+              "historical_first_gold": 5,
+              "local_first_gold": 4
+            },
+            {
+              "query_id": "q6084",
+              "historical_first_gold": null,
+              "local_first_gold": 20
+            },
+            {
+              "query_id": "q6106",
+              "historical_first_gold": 4,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6107",
+              "historical_first_gold": 7,
+              "local_first_gold": 8
+            },
+            {
+              "query_id": "q6109",
+              "historical_first_gold": 5,
+              "local_first_gold": 6
+            },
+            {
+              "query_id": "q6117",
+              "historical_first_gold": 4,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6139",
+              "historical_first_gold": 1,
+              "local_first_gold": 2
+            },
+            {
+              "query_id": "q6146",
+              "historical_first_gold": 17,
+              "local_first_gold": 16
+            },
+            {
+              "query_id": "q6164",
+              "historical_first_gold": 1,
+              "local_first_gold": 2
+            },
+            {
+              "query_id": "q6188",
+              "historical_first_gold": 13,
+              "local_first_gold": 14
+            },
+            {
+              "query_id": "q6192",
+              "historical_first_gold": 7,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6202",
+              "historical_first_gold": 11,
+              "local_first_gold": 12
+            },
+            {
+              "query_id": "q6214",
+              "historical_first_gold": 5,
+              "local_first_gold": 4
+            },
+            {
+              "query_id": "q6221",
+              "historical_first_gold": 16,
+              "local_first_gold": 17
+            },
+            {
+              "query_id": "q6223",
+              "historical_first_gold": 18,
+              "local_first_gold": 19
+            },
+            {
+              "query_id": "q6224",
+              "historical_first_gold": 6,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6240",
+              "historical_first_gold": 5,
+              "local_first_gold": 6
+            },
+            {
+              "query_id": "q6260",
+              "historical_first_gold": 7,
+              "local_first_gold": 8
+            },
+            {
+              "query_id": "q6276",
+              "historical_first_gold": 4,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6278",
+              "historical_first_gold": 12,
+              "local_first_gold": 11
+            },
+            {
+              "query_id": "q6305",
+              "historical_first_gold": 13,
+              "local_first_gold": 11
+            },
+            {
+              "query_id": "q6306",
+              "historical_first_gold": 12,
+              "local_first_gold": 13
+            },
+            {
+              "query_id": "q6315",
+              "historical_first_gold": 4,
+              "local_first_gold": 2
+            },
+            {
+              "query_id": "q6320",
+              "historical_first_gold": 2,
+              "local_first_gold": 1
+            },
+            {
+              "query_id": "q6327",
+              "historical_first_gold": 12,
+              "local_first_gold": 11
+            },
+            {
+              "query_id": "q6341",
+              "historical_first_gold": 9,
+              "local_first_gold": 10
+            },
+            {
+              "query_id": "q6349",
+              "historical_first_gold": null,
+              "local_first_gold": 20
+            },
+            {
+              "query_id": "q6365",
+              "historical_first_gold": 16,
+              "local_first_gold": 17
+            },
+            {
+              "query_id": "q6377",
+              "historical_first_gold": 19,
+              "local_first_gold": 18
+            },
+            {
+              "query_id": "q6381",
+              "historical_first_gold": 11,
+              "local_first_gold": 10
+            },
+            {
+              "query_id": "q6401",
+              "historical_first_gold": 7,
+              "local_first_gold": 6
+            },
+            {
+              "query_id": "q6417",
+              "historical_first_gold": 18,
+              "local_first_gold": null
+            },
+            {
+              "query_id": "q6418",
+              "historical_first_gold": 11,
+              "local_first_gold": 15
+            },
+            {
+              "query_id": "q6427",
+              "historical_first_gold": 7,
+              "local_first_gold": 8
+            },
+            {
+              "query_id": "q6440",
+              "historical_first_gold": 10,
+              "local_first_gold": 8
+            },
+            {
+              "query_id": "q6447",
+              "historical_first_gold": 8,
+              "local_first_gold": 9
+            },
+            {
+              "query_id": "q6449",
+              "historical_first_gold": null,
+              "local_first_gold": 18
+            },
+            {
+              "query_id": "q6457",
+              "historical_first_gold": 16,
+              "local_first_gold": 15
+            },
+            {
+              "query_id": "q6463",
+              "historical_first_gold": 16,
+              "local_first_gold": 17
+            },
+            {
+              "query_id": "q6468",
+              "historical_first_gold": 13,
+              "local_first_gold": 12
+            },
+            {
+              "query_id": "q6475",
+              "historical_first_gold": 2,
+              "local_first_gold": 3
+            },
+            {
+              "query_id": "q6491",
+              "historical_first_gold": 8,
+              "local_first_gold": 7
+            },
+            {
+              "query_id": "q6495",
+              "historical_first_gold": 6,
+              "local_first_gold": 7
+            },
+            {
+              "query_id": "q6505",
+              "historical_first_gold": 12,
+              "local_first_gold": 13
+            },
+            {
+              "query_id": "q6516",
+              "historical_first_gold": 7,
+              "local_first_gold": 8
+            },
+            {
+              "query_id": "q6517",
+              "historical_first_gold": 3,
+              "local_first_gold": 2
+            },
+            {
+              "query_id": "q6523",
+              "historical_first_gold": 4,
+              "local_first_gold": 5
+            },
+            {
+              "query_id": "q6535",
+              "historical_first_gold": 19,
+              "local_first_gold": 18
+            },
+            {
+              "query_id": "q6546",
+              "historical_first_gold": 6,
+              "local_first_gold": 8
+            },
+            {
+              "query_id": "q6556",
+              "historical_first_gold": 11,
+              "local_first_gold": 12
+            },
+            {
+              "query_id": "q6573",
+              "historical_first_gold": 17,
+              "local_first_gold": 18
+            },
+            {
+              "query_id": "q6580",
+              "historical_first_gold": 11,
+              "local_first_gold": 10
+            },
+            {
+              "query_id": "q6590",
+              "historical_first_gold": 10,
+              "local_first_gold": 11
+            },
+            {
+              "query_id": "q6592",
+              "historical_first_gold": 3,
+              "local_first_gold": 4
+            },
+            {
+              "query_id": "q6598",
+              "historical_first_gold": 9,
+              "local_first_gold": 7
+            },
+            {
+              "query_id": "q6610",
+              "historical_first_gold": 18,
+              "local_first_gold": 17
+            },
+            {
+              "query_id": "q6625",
+              "historical_first_gold": null,
+              "local_first_gold": 20
+            },
+            {
+              "query_id": "q6643",
+              "historical_first_gold": 1,
+              "local_first_gold": 3
+            }
+          ],
+          "interpretation": "Descriptive drift check, not historical identity; cannot separate corpus from numeric/library/batch differences."
+        },
+        "output": {
+          "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/fiqa-inputs.jsonl",
+          "sha256": "b7575da61376521380d109d36298f8d0b78ef3730d999b90d0166a96b9ce1103",
+          "bytes": 231063
+        },
+        "gpu_end_after_cancellation": {
+          "returncode": 0,
+          "summary": "NVIDIA RTX A3000 Laptop GPU, 123 MiB, 0 %",
+          "stderr": ""
+        }
+      }
+    },
+    "squad": {
+      "status": "executed",
+      "n_queries": 10570,
+      "split": "test",
+      "metrics": {
+        "dpr": {
+          "r@1": 0.6492904446546831,
+          "r@10": 0.9133396404919584,
+          "mrr@10": 0.7415886906638985,
+          "ndcg@10": 0.7834452219663306,
+          "p@1": 0.6492904446546831,
+          "p@10": 0.09133396404921011
+        },
+        "bm25": {
+          "r@1": 0.7054872280037843,
+          "r@10": 0.902554399243141,
+          "mrr@10": 0.7753677298734022,
+          "ndcg@10": 0.8064311996066447,
+          "p@1": 0.7054872280037843,
+          "p@10": 0.09025543992432813
+        }
+      },
+      "paired_bootstrap": {
+        "r@1": {
+          "delta": -0.05619678334910123,
+          "ci95_percentile": [
+            -0.06641438032166509,
+            -0.04550614947965941
+          ]
+        },
+        "r@10": {
+          "delta": 0.010785241248817409,
+          "ci95_percentile": [
+            0.004257332071901609,
+            0.01731315042573321
+          ]
+        },
+        "mrr@10": {
+          "delta": -0.03377903920950279,
+          "ci95_percentile": [
+            -0.041579126683786154,
+            -0.02570256584973949
+          ]
+        },
+        "ndcg@10": {
+          "delta": -0.02298597764031626,
+          "ci95_percentile": [
+            -0.029878458117585577,
+            -0.015857664809525208
+          ]
+        },
+        "p@1": {
+          "delta": -0.05619678334910123,
+          "ci95_percentile": [
+            -0.06641438032166509,
+            -0.04550614947965941
+          ]
+        },
+        "p@10": {
+          "delta": 0.001078524124881741,
+          "ci95_percentile": [
+            0.00042573320719016083,
+            0.0017313150425733199
+          ]
+        }
+      },
+      "overlap_distribution": {
+        "min": 0.0,
+        "p10": 0.42857142857142855,
+        "p25": 0.5384615384615384,
+        "median": 0.6666666666666666,
+        "p75": 0.7692307692307693,
+        "p90": 0.8571428571428571,
+        "max": 1.0,
+        "mean": 0.6436841244176239,
+        "zero_count": 15,
+        "one_count": 164
+      },
+      "gold_count_distribution": {
+        "min": 1.0,
+        "p10": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "p75": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "zero_count": 0,
+        "one_count": 10570
+      },
+      "empty_lexical_queries": 0,
+      "overlap_bins": [
+        {
+          "bin": 1,
+          "n": 2114,
+          "overlap": {
+            "min": 0.0,
+            "p10": 0.25,
+            "p25": 0.3333333333333333,
+            "median": 0.42857142857142855,
+            "p75": 0.46153846153846156,
+            "p90": 0.5,
+            "max": 0.5,
+            "mean": 0.3961049993659939,
+            "zero_count": 15,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.5250709555345316,
+            "r@10": 0.8349101229895932,
+            "mrr@10": 0.6250611944557071,
+            "ndcg@10": 0.6755290009106283,
+            "p@1": 0.5250709555345316,
+            "p@10": 0.0834910122989566
+          },
+          "bm25": {
+            "r@1": 0.33491012298959316,
+            "r@10": 0.651844843897824,
+            "mrr@10": 0.4334213707558085,
+            "ndcg@10": 0.48576996779856096,
+            "p@1": 0.33491012298959316,
+            "p@10": 0.06518448438978072
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": 0.19016083254493849,
+            "r@10": 0.18306527909176917,
+            "mrr@10": 0.19163982369989857,
+            "ndcg@10": 0.18975903311206732,
+            "p@1": 0.19016083254493849,
+            "p@10": 0.018306527909175876
+          }
+        },
+        {
+          "bin": 2,
+          "n": 2114,
+          "overlap": {
+            "min": 0.5,
+            "p10": 0.5,
+            "p25": 0.5384615384615384,
+            "median": 0.5555555555555556,
+            "p75": 0.5833333333333334,
+            "p90": 0.6,
+            "max": 0.6,
+            "mean": 0.5566344859341399,
+            "zero_count": 0,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.6248817407757805,
+            "r@10": 0.9148533585619678,
+            "mrr@10": 0.7253756138216878,
+            "ndcg@10": 0.7715152845579971,
+            "p@1": 0.6248817407757805,
+            "p@10": 0.09148533585619362
+          },
+          "bm25": {
+            "r@1": 0.6258278145695364,
+            "r@10": 0.9105960264900662,
+            "mrr@10": 0.7250645732906847,
+            "ndcg@10": 0.7702063851416634,
+            "p@1": 0.6258278145695364,
+            "p@10": 0.09105960264900348
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": -0.0009460737937558861,
+            "r@10": 0.004257332071901598,
+            "mrr@10": 0.0003110405310030595,
+            "ndcg@10": 0.0013088994163337198,
+            "p@1": -0.0009460737937558861,
+            "p@10": 0.00042573320719013763
+          }
+        },
+        {
+          "bin": 3,
+          "n": 2114,
+          "overlap": {
+            "min": 0.6,
+            "p10": 0.6153846153846154,
+            "p25": 0.625,
+            "median": 0.6666666666666666,
+            "p75": 0.6666666666666666,
+            "p90": 0.6923076923076923,
+            "max": 0.7,
+            "mean": 0.6525834411470187,
+            "zero_count": 0,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.6816461684011353,
+            "r@10": 0.9361400189214759,
+            "mrr@10": 0.7710694763556629,
+            "ndcg@10": 0.8113139615765221,
+            "p@1": 0.6816461684011353,
+            "p@10": 0.09361400189214429
+          },
+          "bm25": {
+            "r@1": 0.771050141911069,
+            "r@10": 0.9683065279091769,
+            "mrr@10": 0.8461027015662772,
+            "ndcg@10": 0.8763354996545838,
+            "p@1": 0.771050141911069,
+            "p@10": 0.09683065279091421
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": -0.08940397350993368,
+            "r@10": -0.032166508987701015,
+            "mrr@10": -0.07503322521061428,
+            "ndcg@10": -0.06502153807806166,
+            "p@1": -0.08940397350993368,
+            "p@10": -0.003216650898769921
+          }
+        },
+        {
+          "bin": 4,
+          "n": 2114,
+          "overlap": {
+            "min": 0.7,
+            "p10": 0.7142857142857143,
+            "p25": 0.7142857142857143,
+            "median": 0.75,
+            "p75": 0.7692307692307693,
+            "p90": 0.7777777777777778,
+            "max": 0.8,
+            "mean": 0.7440988115408039,
+            "zero_count": 0,
+            "one_count": 0
+          },
+          "dpr": {
+            "r@1": 0.6911069063386944,
+            "r@10": 0.9337748344370861,
+            "mrr@10": 0.7801534741932085,
+            "ndcg@10": 0.8179878514197323,
+            "p@1": 0.6911069063386944,
+            "p@10": 0.09337748344370533
+          },
+          "bm25": {
+            "r@1": 0.8708609271523179,
+            "r@10": 0.9872280037842952,
+            "mrr@10": 0.9181621765704071,
+            "ndcg@10": 0.9355065906814306,
+            "p@1": 0.8708609271523179,
+            "p@10": 0.09872280037842594
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": -0.17975402081362346,
+            "r@10": -0.05345316934720912,
+            "mrr@10": -0.13800870237719864,
+            "ndcg@10": -0.11751873926169831,
+            "p@1": -0.17975402081362346,
+            "p@10": -0.005345316934720609
+          }
+        },
+        {
+          "bin": 5,
+          "n": 2114,
+          "overlap": {
+            "min": 0.8,
+            "p10": 0.8,
+            "p25": 0.8333333333333334,
+            "median": 0.8571428571428571,
+            "p75": 0.9,
+            "p90": 0.9285714285714286,
+            "max": 1.0,
+            "mean": 0.8689988841001627,
+            "zero_count": 0,
+            "one_count": 164
+          },
+          "dpr": {
+            "r@1": 0.7237464522232734,
+            "r@10": 0.9470198675496688,
+            "mrr@10": 0.8062836944932492,
+            "ndcg@10": 0.8408800113667357,
+            "p@1": 0.7237464522232734,
+            "p@10": 0.09470198675496354
+          },
+          "bm25": {
+            "r@1": 0.924787133396405,
+            "r@10": 0.9947965941343425,
+            "mrr@10": 0.9540878271838537,
+            "ndcg@10": 0.9643375547569494,
+            "p@1": 0.924787133396405,
+            "p@10": 0.09947965941343062
+          },
+          "delta_dpr_minus_bm25": {
+            "r@1": -0.20104068117313156,
+            "r@10": -0.04777672658467369,
+            "mrr@10": -0.14780413269060444,
+            "ndcg@10": -0.12345754339021364,
+            "p@1": -0.20104068117313156,
+            "p@10": -0.004777672658467083
+          }
+        }
+      ],
+      "historical_test_verification": {
+        "dpr": {
+          "file": {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/squad-modernbert-a100/metrics/eval.csv",
+            "bytes": 2184,
+            "sha256": "fbe0e916a9652caad66a545456e7401f354010395e20132e214311a7be2a0b70"
+          },
+          "method": "dpr-a100",
+          "split": "test",
+          "historical_n_queries": 10570,
+          "historical_n_passages": 20958,
+          "n_queries_match": true,
+          "parameters": {
+            "k1": "",
+            "b": ""
+          },
+          "metrics": {
+            "r@1": {
+              "observed": 0.6492904446546831,
+              "historical": 0.6492904446546831,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            },
+            "r@10": {
+              "observed": 0.9133396404919584,
+              "historical": 0.9133396404919584,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            },
+            "mrr@10": {
+              "observed": 0.7415886906638985,
+              "historical": 0.7415886906638985,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            },
+            "ndcg@10": {
+              "observed": 0.7834452219663306,
+              "historical": 0.7834452219663306,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            }
+          },
+          "all_metrics_match": true
+        },
+        "bm25": {
+          "file": {
+            "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/squad-baselines/metrics/test.csv",
+            "bytes": 2212,
+            "sha256": "21d72f775feaf1a635be7e4666e347c460eb2ef9ba0fb86d8bd2227034ed0021"
+          },
+          "method": "bm25-tuned",
+          "split": "test",
+          "historical_n_queries": 10570,
+          "historical_n_passages": 20958,
+          "n_queries_match": true,
+          "parameters": {
+            "k1": "0.9",
+            "b": "0.75"
+          },
+          "metrics": {
+            "r@1": {
+              "observed": 0.7054872280037843,
+              "historical": 0.7055818353831599,
+              "difference": -9.460737937561081e-05,
+              "matches_at_1e-10": false
+            },
+            "r@10": {
+              "observed": 0.902554399243141,
+              "historical": 0.902554399243141,
+              "difference": 0.0,
+              "matches_at_1e-10": true
+            },
+            "mrr@10": {
+              "observed": 0.7753677298734022,
+              "historical": 0.7754150335630899,
+              "difference": -4.7303689687749895e-05,
+              "matches_at_1e-10": false
+            },
+            "ndcg@10": {
+              "observed": 0.8064311996066447,
+              "historical": 0.8064661163754648,
+              "difference": -3.491676882017014e-05,
+              "matches_at_1e-10": false
+            }
+          },
+          "all_metrics_match": false
+        }
+      },
+      "training_seed_spread": {
+        "source": {
+          "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/pooling-multiseed-20261201/results.csv",
+          "bytes": 1258,
+          "sha256": "0cc9a0303167b93fc8444ab92867c331449fb3c8fe7d7cafb29a01cb108331a5"
+        },
+        "kind": "cached historical training-seed spread; not query CI; CSV values rounded to six decimals",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "metrics": {
+          "r@1": {
+            "values": [
+              0.64929,
+              0.652791,
+              0.649385
+            ],
+            "mean": 0.6504886666666666,
+            "sample_sd": 0.0019944448684617298,
+            "min": 0.64929,
+            "max": 0.652791
+          },
+          "r@10": {
+            "values": [
+              0.91334,
+              0.915137,
+              0.915894
+            ],
+            "mean": 0.9147903333333334,
+            "sample_sd": 0.0013118164251652176,
+            "min": 0.91334,
+            "max": 0.915894
+          },
+          "mrr@10": {
+            "values": [
+              0.741589,
+              0.745501,
+              0.742352
+            ],
+            "mean": 0.7431473333333334,
+            "sample_sd": 0.0020737290887030465,
+            "min": 0.741589,
+            "max": 0.745501
+          },
+          "ndcg@10": {
+            "values": [
+              0.783445,
+              0.786933,
+              0.784637
+            ],
+            "mean": 0.785005,
+            "sample_sd": 0.0017728801425928545,
+            "min": 0.783445,
+            "max": 0.786933
+          }
+        }
+      },
+      "original_analysis_preserved": {
+        "n_queries": true,
+        "split": true,
+        "metrics": true,
+        "paired_bootstrap": true,
+        "overlap_distribution": true,
+        "gold_count_distribution": true,
+        "empty_lexical_queries": true,
+        "overlap_bins": true,
+        "historical_test_verification": true,
+        "training_seed_spread": true
+      },
+      "n_queries_with_more_than_ten_golds": 0,
+      "corpus": {
+        "analyzed_passages": 20958,
+        "single_gold_questions": 10570
+      },
+      "extraction_provenance": {
+        "dataset": "squad",
+        "split": "test",
+        "base_commit": "c35a671a9bafe0537a1e6a3f1a4377248103aaf8",
+        "command": "/home/hanan/venvs/retrieval/bin/python experiments/query-analysis-20261204/recover_squad.py",
+        "environment": {
+          "python": "3.14.7 (main, Aug 10 2026, 00:00:00) [GCC 15.3.1 20260722 (Red Hat 15.3.1-1)]",
+          "executable": "/home/hanan/venvs/retrieval/bin/python",
+          "platform": "Linux-7.2.5-100.fc43.x86_64-x86_64-with-glibc2.42",
+          "packages": {
+            "datasets": "5.2.0",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "pyarrow": "26.0.1",
+            "torch": "2.15.0",
+            "transformers": "5.23.0"
+          },
+          "CUDA_VISIBLE_DEVICES": "",
+          "offline": true,
+          "bytecode_writes_disabled": true
+        },
+        "counts": {
+          "passages": 20958,
+          "test_queries": 10570,
+          "unique_test_query_ids": 10570,
+          "single_gold_test_queries": 10570,
+          "split_rows": {
+            "train": 78872,
+            "validation": 8727,
+            "test": 10570
+          }
+        },
+        "dpr": {
+          "source": "historical_a100_cached_first_gold_single_gold_reconstruction",
+          "current_inference": false,
+          "recovered_document_ids": false,
+          "historical_method": "dpr-a100",
+          "historical_params": {
+            "checkpoint": "/campaign/output/hf_mean",
+            "device": "cuda"
+          },
+          "validation": "Exact query-ID set, corpus count, each top3 ID, gold IDs, top3/first_gold consistency, and authoritative aggregate metrics through20 checked",
+          "reconstructed_metrics": {
+            "1": {
+              "recall": 0.6492904446546831,
+              "precision": 0.6492904446546831,
+              "mrr": 0.6492904446546831,
+              "ndcg": 0.6492904446546831
+            },
+            "5": {
+              "recall": 0.8640491958372754,
+              "precision": 0.17280983916748138,
+              "mrr": 0.7349038158309605,
+              "ndcg": 0.7673998246038258
+            },
+            "10": {
+              "recall": 0.9133396404919584,
+              "precision": 0.09133396404921011,
+              "mrr": 0.7415886906638985,
+              "ndcg": 0.7834452219663306
+            },
+            "20": {
+              "recall": 0.9455061494796594,
+              "precision": 0.047275307473990474,
+              "mrr": 0.7438822404354203,
+              "ndcg": 0.7916547502916744
+            }
+          }
+        },
+        "bm25": {
+          "source": "current_cpu_existing_BM25.Lookup",
+          "k1": 0.9,
+          "b": 0.75,
+          "batch_size": 64,
+          "k": 20,
+          "seconds": 18.443817967083305,
+          "corpus_order": "Corpus.all_documents (train, validation, test first occurrence)",
+          "tuning_source": "experiments/squad-baselines/metrics/test.csv"
+        },
+        "overlap": {
+          "tokenization": "TFIDF.PreprocessText: lowercase Unicode alphanumeric, replace other characters with spaces, split",
+          "formula": "max over ALL gold passages of distinct query/gold token intersection size divided by distinct query token count; empty query=0",
+          "query_token_count": "distinct query tokens"
+        },
+        "model_metadata": {
+          "model_name": "answerdotai/ModernBERT-base",
+          "epoch": 13,
+          "pooling_type": "mean",
+          "shared_tower": true,
+          "seed": 0,
+          "training_device_recorded": "cuda",
+          "historical_platform": "A100 campaign (cached historical evaluation); no current DPR inference",
+          "weights_loaded": false
+        },
+        "hashes": {
+          "dataset": [
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/dataset_dict.json",
+              "bytes": 43,
+              "sha256": "1239dbd4ca38311b03319b672c05a6fdaacc884b0034eed047659406c62eedd4"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/relevant_ids.json",
+              "bytes": 2291669,
+              "sha256": "26b6734f74b363dbb88adca404bf56a6ee9a129a7250edcdaf24289734039158"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/test/data-00000-of-00001.arrow",
+              "bytes": 10801640,
+              "sha256": "4fea9b055d66c824f3392bac6886db146dc43d2f10ee9b456e0b997c904f6a4c"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/test/dataset_info.json",
+              "bytes": 1499,
+              "sha256": "fe35c2c3378b66c9058629170b4e6501f76a080e69716ed012ce2d6e57369224"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/test/state.json",
+              "bytes": 255,
+              "sha256": "9e327095360a0909c68dcc64f92c9164c2ad08ac252ffaf3688920424e4d694e"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/train/data-00000-of-00001.arrow",
+              "bytes": 74012640,
+              "sha256": "76a23aac4e59b33bd9bae699967f290c78cd2d76eea164c70e275a9b78e7d91c"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/train/dataset_info.json",
+              "bytes": 1499,
+              "sha256": "fe35c2c3378b66c9058629170b4e6501f76a080e69716ed012ce2d6e57369224"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/train/state.json",
+              "bytes": 250,
+              "sha256": "2b961ebb67a9bd24e554b32b01e595ed10b691f5b3741748e15a62213148262b"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/validation/data-00000-of-00001.arrow",
+              "bytes": 7983880,
+              "sha256": "535a5fa016c5cd19550e9ef513f5a75b234044a00d26a7f034df137acc29f056"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/validation/dataset_info.json",
+              "bytes": 1499,
+              "sha256": "fe35c2c3378b66c9058629170b4e6501f76a080e69716ed012ce2d6e57369224"
+            },
+            {
+              "path": "/home/hanan/Documents/repo/02456-retrieval-project/retrieval_data/squad/validation/state.json",
+              "bytes": 250,
+              "sha256": "5b89ca0cb854cf543692802ca976c3c7bb3b9fa4b9d8fa7924454ade0fb84f6a"
+            }
+          ],
+          "historical_evaluation": [
+            {
+              "path": "/home/hanan/.cache/dpr-modal-a100/campaign-2a3db8d/verify-final/evaluation.json",
+              "bytes": 3391467,
+              "sha256": "10983b4751c0010281ba7bbd85396740c73aafdfba60031924403c01060b215f"
+            }
+          ],
+          "checkpoint_not_loaded": [
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/README.md",
+              "bytes": 3926,
+              "sha256": "2e1d13f2e9bf6eba8c940af0e9422052d4fd3078d9ea783eb35387500894fe19"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/meta.json",
+              "bytes": 1146,
+              "sha256": "fbc52101820c6e41f9840d0cda8c1acba28cb914aed9299b14f79d64116434c0"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/query_encoder.pt",
+              "bytes": 596114978,
+              "sha256": "cee728049c91e4aa6075321a9471dd380073c346bbb3d266391324cdbee9e1a1"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/run.json",
+              "bytes": 16429,
+              "sha256": "ec411f687998232502e9637ab0c9b6e1b33705f8290fd95c3b4a0dda0c7bc95f"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/tokenizer/special_tokens_map.json",
+              "bytes": 694,
+              "sha256": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/tokenizer/tokenizer.json",
+              "bytes": 3583325,
+              "sha256": "82d1ca5ef2019321c91a01b78653345e6fe8ef25a38b7d83f7857c380649c7cf"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-hf-a100/squad/hf_mean/tokenizer/tokenizer_config.json",
+              "bytes": 20836,
+              "sha256": "c16f1b07f93d05be753ec0acf8cb511d895a8bdb09669f6b156df81e3f96c2eb"
+            }
+          ],
+          "source": [
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/recover_squad.py",
+              "bytes": 13124,
+              "sha256": "5ea5fcb701895d57681bb89aff7d277e4c89fd49f78e7d0aa9899f4bf6b48b0e"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/analysis.py",
+              "bytes": 13929,
+              "sha256": "80558818e8f2d35e8f4850ad2e517b2d927873ea550371ef716587cf34eeaa45"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/corpus.py",
+              "bytes": 4561,
+              "sha256": "09f19a125f014560a3ea951ad363db13509ce98605da8090f520605e707b75b1"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/query.py",
+              "bytes": 572,
+              "sha256": "41231da5cf79fe0bb33630a992f970bdfbd77dc6bef7a3905625ac5a7052fc97"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/document.py",
+              "bytes": 257,
+              "sha256": "2e860d2d29b780f9a5c4430cd16747bd151da18727d148a6f625aa8a1ec984de"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/dataset.py",
+              "bytes": 516,
+              "sha256": "d35052788dd18e255f8a588ad36d949eee42a62c5b35830ea3cd5720b67381f8"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/data_utils/download_retrieval_datasets.py",
+              "bytes": 404,
+              "sha256": "6b13f269d2325886600db45b72e1811c727f666f07af85e4dce6bd9271d5d79d"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/evaluation/metrics.py",
+              "bytes": 2179,
+              "sha256": "6038aa8882e6f1fe247067cd84cb35404e81ad669427385a4dbecd8ff8a4bd0e"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/base_retriever.py",
+              "bytes": 1835,
+              "sha256": "2cfdadcdea839c27fdcb9f9c3cbe2c55ca6af67fef9d9ad95e7d72d5e30bda67"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/tf_idf.py",
+              "bytes": 5764,
+              "sha256": "984e724d259ce9e57fa90acaff43308eed87c7c53997c36ec49c5019d365a4bf"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/src/retrievers/bm25.py",
+              "bytes": 2829,
+              "sha256": "13459eb9c48c3b0ebdec4b41c2665f99a6aaeb1a85f2b577609b05464742d6bb"
+            },
+            {
+              "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/squad-baselines/metrics/test.csv",
+              "bytes": 2212,
+              "sha256": "21d72f775feaf1a635be7e4666e347c460eb2ef9ba0fb86d8bd2227034ed0021"
+            }
+          ]
+        },
+        "output": {
+          "path": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/query-analysis-20261204/squad-inputs.jsonl",
+          "bytes": 3783194,
+          "sha256": "94b25d7c1517796bf07300f2184e76e9d6aba1195a3057a16794dc1391dc3450"
+        },
+        "discovery": {
+          "methods_in_selected_historical_evaluation": [
+            "dpr-a100"
+          ],
+          "cached_bm25_available": false,
+          "cached_ranking_coverage": "first_gold and first three document IDs only; not full top20 IDs",
+          "scope": "selected historical SQuAD evaluation only; no exhaustive cache search",
+          "limitation": "Single-gold first_gold determines binary relevance through20, not the full ranked document IDs. Local checkpoint hashes bind files observed now, not a cryptographic historical evaluation-to-weights link. Cache corpus IDs and gold/top3 consistency are checked, but cache lacks historical corpus text hashes."
+        },
+        "errors": [],
+        "mismatches": [],
+        "seconds": 22.073682100046426
+      }
+    }
+  },
+  "precision_training_seed_spread": "Unavailable: compact inputs identify one fixed checkpoint, not multiple training seeds."
+}

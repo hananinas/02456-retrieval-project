@@ -1,0 +1,54 @@
+{
+  "config": {
+    "dataset": {
+      "name": "fiqa"
+    },
+    "device": "cuda",
+    "base_path": "/home/hanan/Documents/repo/02456-retrieval-project",
+    "tokenizer_name": "/home/hanan/.cache/huggingface/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594",
+    "train": {
+      "epochs": 50,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "temperature": 0.1,
+      "normalize": true,
+      "grad_clip": 1.0,
+      "seed": 0,
+      "log_every": 10,
+      "query_max_len": 64,
+      "passage_max_len": 256
+    },
+    "eval": {
+      "k": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "batch_size": 128
+    },
+    "overfit": 64,
+    "limit_pairs": 0,
+    "output_dir": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/reproducibility-20261204/scratch/.runtime-overfit",
+    "model": {
+      "tower": "scratch",
+      "pooling_type": "cls",
+      "emb_dim": 128,
+      "n_heads": 4,
+      "n_layers": 6,
+      "feed_forward_dim": 768,
+      "dropout": 0.1
+    }
+  },
+  "n_pairs": 64,
+  "unit": "pairs",
+  "history": [],
+  "selected_epoch": null,
+  "finished": true,
+  "wall_clock_seconds": 17.639661073684692,
+  "device": "cuda",
+  "git_commit": "bb11931e4cc1dbafa90598507906cd5a4b6819c2",
+  "created_at": "2026-12-04T10:44:56.481319+00:00"
+}

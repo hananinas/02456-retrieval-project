@@ -1,0 +1,166 @@
+{
+  "config": {
+    "dataset": {
+      "name": "fiqa"
+    },
+    "device": "cuda",
+    "base_path": "/home/hanan/Documents/repo/02456-retrieval-project",
+    "tokenizer_name": "/home/hanan/.cache/huggingface/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594",
+    "train": {
+      "epochs": 3,
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "temperature": 0.1,
+      "normalize": true,
+      "grad_clip": 1.0,
+      "seed": 0,
+      "log_every": 10,
+      "query_max_len": 64,
+      "passage_max_len": 256,
+      "unit": "questions",
+      "n_hard": 0,
+      "hard_pool": 0,
+      "chunk_tokens": 4096,
+      "chunk_rows": 16,
+      "select": "10.ndcg"
+    },
+    "eval": {
+      "k": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "batch_size": 128
+    },
+    "overfit": 0,
+    "limit_pairs": 0,
+    "output_dir": "/home/hanan/.cache/dpr-paper-strengthen/repo/experiments/reproducibility-20261204/scratch/.runtime-full",
+    "model": {
+      "tower": "scratch",
+      "pooling_type": "cls",
+      "emb_dim": 128,
+      "n_heads": 4,
+      "n_layers": 6,
+      "feed_forward_dim": 768,
+      "dropout": 0.1
+    }
+  },
+  "n_pairs": 5500,
+  "unit": "questions",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.860233085100041,
+      "losses_tail": 4.849308609962463,
+      "seconds": 18.758848905563354,
+      "val_seconds": 16.72439217567444,
+      "val": {
+        "1": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "5": {
+          "recall": 0.0006666666666666666,
+          "precision": 0.0004,
+          "mrr": 0.0005,
+          "ndcg": 0.00040421469300109516
+        },
+        "10": {
+          "recall": 0.0006666666666666666,
+          "precision": 0.0002,
+          "mrr": 0.0005,
+          "ndcg": 0.00040421469300109516
+        },
+        "20": {
+          "recall": 0.0006666666666666666,
+          "precision": 0.0001,
+          "mrr": 0.0005,
+          "ndcg": 0.00040421469300109516
+        }
+      },
+      "selected": 0.00040421469300109516,
+      "best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.851964495902838,
+      "losses_tail": 4.846928656101227,
+      "seconds": 20.058611631393433,
+      "val_seconds": 19.62265133857727,
+      "val": {
+        "1": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "5": {
+          "recall": 0.0004,
+          "precision": 0.0004,
+          "mrr": 0.0004,
+          "ndcg": 0.00026241015502468355
+        },
+        "10": {
+          "recall": 0.0007,
+          "precision": 0.0004,
+          "mrr": 0.0006222222222222223,
+          "ndcg": 0.0004053184447960962
+        },
+        "20": {
+          "recall": 0.0007,
+          "precision": 0.0002,
+          "mrr": 0.0006222222222222223,
+          "ndcg": 0.0004053184447960962
+        }
+      },
+      "selected": 0.0004053184447960962,
+      "best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.851845574933429,
+      "losses_tail": 4.848800718784332,
+      "seconds": 22.113415479660034,
+      "val_seconds": 20.348082065582275,
+      "val": {
+        "1": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "5": {
+          "recall": 0.0004,
+          "precision": 0.0004,
+          "mrr": 0.0006666666666666666,
+          "ndcg": 0.0003391602052736161
+        },
+        "10": {
+          "recall": 0.0008666666666666667,
+          "precision": 0.0004,
+          "mrr": 0.0009166666666666666,
+          "ndcg": 0.0005161736772639453
+        },
+        "20": {
+          "recall": 0.0008666666666666667,
+          "precision": 0.0002,
+          "mrr": 0.0009166666666666666,
+          "ndcg": 0.0005161736772639453
+        }
+      },
+      "selected": 0.0005161736772639453,
+      "best": true
+    }
+  ],
+  "selected_epoch": 3,
+  "finished": true,
+  "wall_clock_seconds": 119.75468826293945,
+  "device": "cuda",
+  "git_commit": "bb11931e4cc1dbafa90598507906cd5a4b6819c2",
+  "created_at": "2026-12-04T10:47:52.713448+00:00"
+}
